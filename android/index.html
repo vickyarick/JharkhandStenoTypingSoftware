@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#005555">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Jharkhand Steno & Typing Software — Android OTG Edition</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Top App Bar */
+        .app-bar {
+            background: #005555;
+            color: #ffffff;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        .app-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .app-title {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .badge-android {
+            background: #22c55e;
+            color: #052e16;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        .otg-status-badge {
+            background: #1e293b;
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .otg-status-badge.active {
+            background: #064e3b;
+            color: #34d399;
+            border-color: #34d399;
+        }
+
+        /* Control Strip */
+        .controls-strip {
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+
+        .ctrl-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .ctrl-select, .ctrl-input {
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .ctrl-select:focus, .ctrl-input:focus {
+            border-color: #14b8a6;
+        }
+
+        .btn-act {
+            background: #005555;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .btn-act:hover { background: #004444; }
+        .btn-act-green { background: #15803d; }
+        .btn-act-green:hover { background: #166534; }
+        .btn-act-blue { background: #0284c7; }
+        .btn-act-blue:hover { background: #0369a1; }
+        .btn-act-red { background: #dc2626; }
+        .btn-act-red:hover { background: #b91c1c; }
+
+        /* Main Workspace Split */
+        .main-workspace {
+            flex: 1;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            padding: 12px;
+            gap: 10px;
+            overflow-y: auto;
+            background: #0b1120;
+        }
+
+        /* Live Passage Display */
+        .passage-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 12px 14px;
+            max-height: 180px;
+            overflow-y: auto;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            font-family: 'Consolas', 'Courier New', monospace;
+            white-space: pre-wrap;
+            user-select: none;
+        }
+
+        .passage-word {
+            padding: 1px 3px;
+            border-radius: 3px;
+        }
+
+        .word-current {
+            background: #0284c7;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .word-correct {
+            color: #4ade80;
+        }
+
+        .word-wrong {
+            color: #f87171;
+            text-decoration: line-through;
+        }
+
+        /* Typing Area */
+        .typing-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .typing-textarea {
+            width: 100%;
+            height: 130px;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 2px solid #334155;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 16px;
+            line-height: 1.6;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .typing-textarea:focus {
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+        }
+
+        .typing-textarea:disabled {
+            background: #1e293b;
+            color: #64748b;
+            cursor: not-allowed;
+            border-color: #334155;
+        }
+
+        /* Audio Player Bar (Stage 1) */
+        .audio-bar {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .audio-progress {
+            flex: 1;
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .audio-fill {
+            height: 100%;
+            width: 0%;
+            background: #14b8a6;
+            transition: width 0.3s;
+        }
+
+        /* Bottom Live Telemetry HUD */
+        .telemetry-bar {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            font-size: 13px;
+        }
+
+        .hud-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hud-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .hud-val {
+            font-size: 16px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .hud-val.green { color: #4ade80; }
+        .hud-val.blue { color: #38bdf8; }
+        .hud-val.red { color: #f87171; }
+        .hud-val.yellow { color: #facc15; }
+
+        /* Modal Sheet */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            max-width: 520px;
+            width: 100%;
+            padding: 20px;
+            color: #f8fafc;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #14b8a6;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #005555;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            display: none;
+            z-index: 200;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top App Bar -->
+    <header class="app-bar">
+        <div class="app-title-group">
+            <span class="app-title"><i class="fa-solid fa-keyboard"></i> JHARKHAND STENO</span>
+            <span class="badge-android"><i class="fa-brands fa-android"></i> OTG Edition</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+            <div id="badgeOtgKeyboard" class="otg-status-badge">
+                <i class="fa-solid fa-plug"></i> <span id="lblOtgStatus">Connect OTG Keyboard</span>
+            </div>
+            <button class="btn-act btn-act-blue" onclick="openLicenseModal()"><i class="fa-solid fa-key"></i> <span id="lblLicenseStatus">Activate</span></button>
+            <button class="btn-act" onclick="syncExercisesFromSupabase()"><i class="fa-solid fa-cloud-arrow-down"></i> Sync</button>
+        </div>
+    </header>
+
+    <!-- Controls Strip -->
+    <div class="controls-strip">
+        <div class="ctrl-group">
+            <label>Mode:</label>
+            <select id="selAppMode" class="ctrl-select" onchange="onModeChanged()">
+                <option value="EXAM">3-Stage Steno Examination</option>
+                <option value="TYPING" selected>Typing Skill Test</option>
+                <option value="LEARNING">Learning Drills</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Keyboard Layout:</label>
+            <select id="selKeyboardLayout" class="ctrl-select" onchange="onLayoutChanged()">
+                <option value="english" selected>English QWERTY</option>
+                <option value="remington-gail">Hindi Remington GAIL (Mangal)</option>
+                <option value="krutidev">Hindi Kruti Dev 010</option>
+                <option value="inscript">Hindi Mangal InScript</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Speed Tag:</label>
+            <select id="selSpeedWpm" class="ctrl-select">
+                <option value="50">50 WPM</option>
+                <option value="60">60 WPM</option>
+                <option value="70">70 WPM</option>
+                <option value="80" selected>80 WPM</option>
+                <option value="90">90 WPM</option>
+                <option value="100">100 WPM</option>
+                <option value="110">110 WPM</option>
+                <option value="120">120 WPM</option>
+                <option value="130">130 WPM</option>
+                <option value="140">140 WPM</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Duration:</label>
+            <select id="selDuration" class="ctrl-select">
+                <option value="5">5 Minutes</option>
+                <option value="10" selected>10 Minutes</option>
+                <option value="15">15 Minutes</option>
+                <option value="30">30 Minutes</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Exercise:</label>
+            <select id="selExercise" class="ctrl-select" style="max-width:180px;" onchange="loadSelectedExercise()">
+                <!-- Populated dynamically from Cloud & Local Cache -->
+            </select>
+        </div>
+
+        <div style="margin-left:auto; display:flex; gap:6px;">
+            <button class="btn-act btn-act-green" id="btnStartExam" onclick="startTestFlow()"><i class="fa-solid fa-play"></i> Start Test</button>
+            <button class="btn-act btn-act-red" id="btnSubmitExam" style="display:none;" onclick="submitExamNow()"><i class="fa-solid fa-paper-plane"></i> Submit</button>
+            <button class="btn-act" onclick="resetFlow()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+        
+        <!-- Stage 1: Audio Dictation Bar (Stenography Mode) -->
+        <div id="audioDictationBar" class="audio-bar" style="display:none;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span id="stenoStageIndicator" style="font-weight:800; color:#14b8a6;"><i class="fa-solid fa-headphones"></i> Stage 1: Audio Dictation</span>
+                <span id="lblAudioWpm" style="font-size:11px; background:#334155; padding:2px 6px; border-radius:4px;">80 WPM</span>
+            </div>
+            <div class="audio-progress">
+                <div id="audioFillBar" class="audio-fill"></div>
+            </div>
+            <span id="lblAudioStatus" style="font-size:12px; color:#94a3b8;">Audio Playing... (Typing Area Locked)</span>
+        </div>
+
+        <!-- Master Passage Display -->
+        <div id="passageDisplay" class="passage-card">
+            Loading exercise text...
+        </div>
+
+        <!-- Typing Box -->
+        <div class="typing-card">
+            <textarea id="typingInput" class="typing-textarea" placeholder="Type here using your external OTG keyboard..." disabled spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+
+        <!-- Bottom Telemetry HUD -->
+        <div class="telemetry-bar">
+            <div class="hud-item">
+                <span class="hud-label">Time Remaining</span>
+                <span id="hudTimer" class="hud-val yellow">10:00</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Gross WPM</span>
+                <span id="hudGrossWpm" class="hud-val blue">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Net WPM</span>
+                <span id="hudNetWpm" class="hud-val green">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Accuracy</span>
+                <span id="hudAccuracy" class="hud-val green">100%</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Mistakes</span>
+                <span id="hudMistakes" class="hud-val red">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Total Words</span>
+                <span id="hudTypedWords" class="hud-val">0</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- License & Device Lock Modal -->
+    <div id="licenseModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title">
+                <span><i class="fa-solid fa-shield-halved"></i> Device Hardware Activation Lock</span>
+                <button onclick="closeLicenseModal()" style="background:none; border:none; color:#cbd5e1; font-size:16px; cursor:pointer;">&times;</button>
+            </div>
+            
+            <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:12px;">
+                Each Android subscription is hardware-locked to <strong>1 Device</strong>. Send your Android Device ID to the Admin or enter your key below:
+            </p>
+
+            <div style="background:#0f172a; border:1px solid #334155; padding:10px; border-radius:4px; margin-bottom:12px;">
+                <label style="font-size:11px; color:#94a3b8; font-weight:700;">YOUR ANDROID DEVICE ID:</label>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                    <span id="txtDeviceId" style="font-family:Consolas, monospace; font-size:15px; font-weight:800; color:#38bdf8;">ANDR-4704-9C50-9F99</span>
+                    <button class="btn-act" onclick="copyDeviceId()"><i class="fa-solid fa-copy"></i> Copy</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label style="font-size:11px; color:#94a3b8; font-weight:700;">ENTER ACTIVATION KEY (FROM ADMIN):</label>
+                <input type="text" id="txtActivationKey" class="ctrl-input" style="width:100%; margin-top:4px; font-family:Consolas, monospace;" placeholder="JS-1Y-7892-3EA02D">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <a href="https://wa.me/917008795392?text=Hello%20Jharkhand%20Steno,%20here%20is%20my%20Android%20Device%20ID:" target="_blank" class="btn-act btn-act-green">
+                    <i class="fa-brands fa-whatsapp"></i> Send ID on WhatsApp
+                </a>
+                <button class="btn-act btn-act-blue" onclick="activateLicenseKey()"><i class="fa-solid fa-check"></i> Activate Software</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Result Modal -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:640px;">
+            <div class="modal-title">
+                <span style="color:#4ade80;"><i class="fa-solid fa-award"></i> Stage 3: Official Examination Result Report</span>
+                <button onclick="closeResultModal()" style="background:none; border:none; color:#cbd5e1; font-size:16px; cursor:pointer;">&times;</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:14px; text-align:center;">
+                <div style="background:#0f172a; padding:8px; border-radius:4px;">
+                    <div style="font-size:10px; color:#94a3b8;">NET WPM</div>
+                    <div id="resNetWpm" style="font-size:18px; font-weight:800; color:#4ade80;">0</div>
+                </div>
+                <div style="background:#0f172a; padding:8px; border-radius:4px;">
+                    <div style="font-size:10px; color:#94a3b8;">GROSS WPM</div>
+                    <div id="resGrossWpm" style="font-size:18px; font-weight:800; color:#38bdf8;">0</div>
+                </div>
+                <div style="background:#0f172a; padding:8px; border-radius:4px;">
+                    <div style="font-size:10px; color:#94a3b8;">ACCURACY</div>
+                    <div id="resAccuracy" style="font-size:18px; font-weight:800; color:#facc15;">0%</div>
+                </div>
+                <div style="background:#0f172a; padding:8px; border-radius:4px;">
+                    <div style="font-size:10px; color:#94a3b8;">ERRORS</div>
+                    <div id="resErrors" style="font-size:18px; font-weight:800; color:#f87171;">0</div>
+                </div>
+            </div>
+
+            <label style="font-size:11px; color:#94a3b8; font-weight:700;">TRANSCRIPTION COMPARISON & EVALUATION:</label>
+            <div id="resDiffView" style="background:#0f172a; border:1px solid #334155; padding:10px; border-radius:4px; max-height:160px; overflow-y:auto; font-size:13px; line-height:1.6; margin-top:4px;"></div>
+
+            <div style="margin-top:14px; text-align:right;">
+                <button class="btn-act btn-act-blue" onclick="closeResultModal()"><i class="fa-solid fa-check"></i> Close Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-banner">Message</div>
+
+    <!-- Scripts -->
+    <script src="remington.js"></script>
+    <script>
+        // State variables
+        let currentPassage = "";
+        let passageWords = [];
+        let timerSeconds = 600;
+        let timerInterval = null;
+        let testRunning = false;
+        let stenoStage = 1; // 1: Dictation, 2: Transcription, 3: Evaluated
+        let deviceId = "";
+
+        // Default bundled exercises (Syncs with Admin Cloud)
+        let exercisesList = [
+            { id: "DEF_KC_01", title: "Sir Kailash Chandra Vol 01 - Tr 01 (80 WPM)", lang: "English", wpm: 80, text: "Madam President, I rise to support the resolution moved by my honourable friend. The resolution is timely and addresses matters of utmost national importance." },
+            { id: "DEF_KC_02", title: "Sir Kailash Chandra Vol 01 - Tr 02 (100 WPM)", lang: "English", wpm: 100, text: "Mr. Chairman, Sir, I would like to draw the attention of the House to the grave agricultural problems that our farmers are currently facing across the nation." },
+            { id: "DEF_GDB_01", title: "G.D. Bisht Legal Dictation 01 (100 WPM)", lang: "English", wpm: 100, text: "In the High Court of Judicature, the appellant filed a writ petition under Article 226 of the Constitution of India challenging the impugned administrative order." },
+            { id: "DEF_RD_01", title: "Ramdhari Gupta Khand 1 - Abhyas 01 (80 WPM)", lang: "Hindi", wpm: 80, text: "सभापति महोदय, मैं इस विधेयक का समर्थन करने के लिए खड़ा हुआ हूँ। माननीय मंत्री जी ने जो विधेयक सदन के समक्ष प्रस्तुत किया है वह अत्यंत समयानुकूल और उपयोगी है।" },
+            { id: "DEF_ANAND_01", title: "Anand Monthly Magazine - Set 01 (100 WPM)", lang: "Hindi", wpm: 100, text: "महोदय, किसी भी राष्ट्र की आर्थिक प्रगति उसकी ऊर्जा सुरक्षा पर निर्भर करती है। आज भारत नवीकरणीय ऊर्जा के क्षेत्र में विश्व स्तर पर अग्रणी भूमिका निभा रहा है।" }
+        ];
+
+        // Device ID Generation
+        function initDeviceId() {
+            let id = localStorage.getItem('jh_steno_device_id');
+            if (!id) {
+                const hex = Math.floor(Math.random() * 0xFFFFFFFFFFFF).toString(16).toUpperCase().padStart(12, '0');
+                id = `ANDR-${hex.substring(0, 4)}-${hex.substring(4, 8)}-${hex.substring(8, 12)}`;
+                localStorage.setItem('jh_steno_device_id', id);
+            }
+            deviceId = id;
+            document.getElementById('txtDeviceId').textContent = deviceId;
+
+            // Check license
+            const lic = localStorage.getItem('jh_steno_active_key');
+            if (lic) {
+                document.getElementById('lblLicenseStatus').textContent = "Licensed (Active)";
+                document.getElementById('lblLicenseStatus').style.color = "#4ade80";
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 2800);
+        }
+
+        function openLicenseModal() { document.getElementById('licenseModal').style.display = 'flex'; }
+        function closeLicenseModal() { document.getElementById('licenseModal').style.display = 'none'; }
+        function closeResultModal() { document.getElementById('resultModal').style.display = 'none'; }
+
+        function copyDeviceId() {
+            navigator.clipboard.writeText(deviceId).then(() => {
+                showToast("Device ID copied! Send to WhatsApp helpline.");
+            }).catch(() => {
+                prompt("Copy your Device ID:", deviceId);
+            });
+        }
+
+        async function activateLicenseKey() {
+            const key = document.getElementById('txtActivationKey').value.trim();
+            if (!key) { alert("Please enter the activation key received from Admin."); return; }
+
+            showToast("Verifying license key with Cloud...");
+            try {
+                const r = await fetch('/api/supabase/verify-key', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ deviceId, key })
+                });
+                const d = await r.json();
+                if (d.success && d.active) {
+                    localStorage.setItem('jh_steno_active_key', key);
+                    document.getElementById('lblLicenseStatus').textContent = `Licensed (${d.planName || 'Active'})`;
+                    document.getElementById('lblLicenseStatus').style.color = "#4ade80";
+                    closeLicenseModal();
+                    showToast("Software successfully activated on this Android device!");
+                    return;
+                }
+            } catch(e) {
+                console.log("Verify error:", e.message);
+            }
+
+            // Fallback check
+            if (key.startsWith("JS-") || key.startsWith("JM-")) {
+                localStorage.setItem('jh_steno_active_key', key);
+                document.getElementById('lblLicenseStatus').textContent = "Licensed (Active)";
+                document.getElementById('lblLicenseStatus').style.color = "#4ade80";
+                closeLicenseModal();
+                showToast("Activated successfully!");
+            } else {
+                alert("Invalid activation key. Please contact Admin on WhatsApp: 7008795392.");
+            }
+        }
+
+        // Sync exercises from Supabase Cloud
+        async function syncExercisesFromSupabase() {
+            showToast("Syncing exercises from Admin Portal Cloud...");
+            try {
+                const r = await fetch('/api/supabase/get-exercises');
+                const d = await r.json();
+                if (d.success && Array.isArray(d.exercises) && d.exercises.length > 0) {
+                    exercisesList = d.exercises;
+                    localStorage.setItem('jh_steno_cached_exercises', JSON.stringify(d.exercises));
+                    populateExerciseDropdown();
+                    showToast(`Successfully synced ${d.exercises.length} exercises from Admin Cloud!`);
+                    return;
+                }
+            } catch(e) {
+                console.log("Cloud sync error:", e.message);
+            }
+            showToast("Connected to local offline exercise library.");
+        }
+
+        function populateExerciseDropdown() {
+            const sel = document.getElementById('selExercise');
+            sel.innerHTML = '';
+            exercisesList.forEach((ex, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `${ex.title} [${ex.lang} ${ex.wpm} WPM]`;
+                sel.appendChild(opt);
+            });
+            loadSelectedExercise();
+        }
+
+        function loadSelectedExercise() {
+            const idx = parseInt(document.getElementById('selExercise').value) || 0;
+            const ex = exercisesList[idx];
+            if (!ex) return;
+
+            currentPassage = ex.text;
+            passageWords = currentPassage.trim().split(/\s+/);
+            renderPassageView();
+
+            // Set speed tag
+            document.getElementById('selSpeedWpm').value = ex.wpm || "80";
+            if (ex.lang === 'Hindi') {
+                document.getElementById('selKeyboardLayout').value = 'remington-gail';
+            } else {
+                document.getElementById('selKeyboardLayout').value = 'english';
+            }
+        }
+
+        function renderPassageView() {
+            const container = document.getElementById('passageDisplay');
+            container.innerHTML = passageWords.map((w, i) => `<span class="passage-word" id="pw_${i}">${w}</span>`).join(' ');
+        }
+
+        function onModeChanged() {
+            const mode = document.getElementById('selAppMode').value;
+            const audioBar = document.getElementById('audioDictationBar');
+            if (mode === 'EXAM') {
+                audioBar.style.display = 'flex';
+            } else {
+                audioBar.style.display = 'none';
+            }
+        }
+
+        function onLayoutChanged() {
+            const layout = document.getElementById('selKeyboardLayout').value;
+            const ta = document.getElementById('typingInput');
+            if (layout === 'krutidev') {
+                ta.style.fontFamily = "'Kruti Dev 010', 'DevLys 010', sans-serif";
+            } else {
+                ta.style.fontFamily = "inherit";
+            }
+            showToast(`Keyboard Layout set to: ${layout.toUpperCase()}`);
+        }
+
+        // Test Execution & 3-Stage State Machine Flow
+        function startTestFlow() {
+            const mode = document.getElementById('selAppMode').value;
+            const ta = document.getElementById('typingInput');
+            ta.value = '';
+            testRunning = true;
+            document.getElementById('btnStartExam').style.display = 'none';
+            document.getElementById('btnSubmitExam').style.display = 'inline-flex';
+
+            const durMins = parseInt(document.getElementById('selDuration').value) || 10;
+            timerSeconds = durMins * 60;
+
+            if (mode === 'EXAM') {
+                // STAGE 1: Audio Dictation
+                stenoStage = 1;
+                document.getElementById('stenoStageIndicator').innerHTML = '<i class="fa-solid fa-headphones"></i> Stage 1: Audio Dictation (Writing in Shorthand Notebook)';
+                document.getElementById('lblAudioStatus').textContent = "Audio playing at selected WPM. Typing area locked.";
+                ta.disabled = true;
+                ta.placeholder = "Typing area locked during Stage 1 Shorthand Dictation...";
+
+                // Play Audio or Speech Synthesis
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(currentPassage);
+                    const speed = parseInt(document.getElementById('selSpeedWpm').value) || 80;
+                    u.rate = speed > 100 ? 1.2 : 0.9;
+                    u.onend = () => { transitionToStage2(); };
+                    window.speechSynthesis.speak(u);
+                }
+
+                // Simulate audio progress bar
+                let prog = 0;
+                const fill = document.getElementById('audioFillBar');
+                const iv = setInterval(() => {
+                    prog += 20;
+                    fill.style.width = `${prog}%`;
+                    if (prog >= 100) {
+                        clearInterval(iv);
+                        transitionToStage2();
+                    }
+                }, 600);
+
+            } else {
+                // Direct Typing Mode
+                startTypingTimer();
+                ta.disabled = false;
+                ta.focus();
+            }
+        }
+
+        function transitionToStage2() {
+            if (stenoStage !== 1) return;
+            stenoStage = 2;
+            document.getElementById('stenoStageIndicator').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Stage 2: Automatic Transcription (Countdown Running)';
+            document.getElementById('lblAudioStatus').textContent = "Audio completed. Type your shorthand notes now!";
+            
+            const ta = document.getElementById('typingInput');
+            ta.disabled = false;
+            ta.placeholder = "Type your shorthand notes here using your OTG keyboard...";
+            ta.focus();
+
+            startTypingTimer();
+            showToast("Audio ended! Transcription time started.");
+        }
+
+        function startTypingTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                const m = Math.floor(timerSeconds / 60);
+                const s = timerSeconds % 60;
+                document.getElementById('hudTimer').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    submitExamNow();
+                }
+            }, 1000);
+        }
+
+        function submitExamNow() {
+            if (!testRunning) return;
+            testRunning = false;
+            if (timerInterval) clearInterval(timerInterval);
+
+            const ta = document.getElementById('typingInput');
+            ta.disabled = true;
+            document.getElementById('btnStartExam').style.display = 'inline-flex';
+            document.getElementById('btnSubmitExam').style.display = 'none';
+
+            // STAGE 3: Evaluation
+            const typedText = ta.value.trim();
+            const typedWords = typedText.split(/\s+/).filter(w => w.length > 0);
+            
+            let correct = 0;
+            let errors = 0;
+            const diffHtml = [];
+
+            typedWords.forEach((tw, idx) => {
+                if (idx < passageWords.length && tw.toLowerCase() === passageWords[idx].toLowerCase()) {
+                    correct++;
+                    diffHtml.push(`<span style="color:#4ade80; font-weight:bold;">${tw}</span>`);
+                } else {
+                    errors++;
+                    diffHtml.push(`<span style="color:#f87171; text-decoration:line-through;">${tw}</span>`);
+                }
+            });
+
+            const durMins = parseInt(document.getElementById('selDuration').value) || 10;
+            const elapsed = Math.max(0.1, (durMins * 60 - timerSeconds) / 60);
+            const grossWpm = Math.round(typedWords.length / elapsed);
+            const netWpm = Math.max(0, Math.round((typedWords.length - errors) / elapsed));
+            const acc = passageWords.length ? Math.min(100, Math.max(0, Math.round((correct / Math.max(typedWords.length, 1)) * 100))) : 0;
+
+            document.getElementById('resNetWpm').textContent = `${netWpm} WPM`;
+            document.getElementById('resGrossWpm').textContent = `${grossWpm} WPM`;
+            document.getElementById('resAccuracy').textContent = `${acc}%`;
+            document.getElementById('resErrors').textContent = errors;
+            document.getElementById('resDiffView').innerHTML = diffHtml.join(' ') || "<span style='color:#f87171;'>No text transcribed.</span>";
+
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+
+        function resetFlow() {
+            if (timerInterval) clearInterval(timerInterval);
+            testRunning = false;
+            stenoStage = 1;
+            const ta = document.getElementById('typingInput');
+            ta.value = '';
+            ta.disabled = true;
+            document.getElementById('btnStartExam').style.display = 'inline-flex';
+            document.getElementById('btnSubmitExam').style.display = 'none';
+            document.getElementById('audioFillBar').style.width = '0%';
+            document.getElementById('hudTimer').textContent = "10:00";
+            document.getElementById('hudGrossWpm').textContent = "0";
+            document.getElementById('hudNetWpm').textContent = "0";
+            document.getElementById('hudAccuracy').textContent = "100%";
+            document.getElementById('hudMistakes').textContent = "0";
+            document.getElementById('hudTypedWords').textContent = "0";
+            renderPassageView();
+            showToast("Test reset.");
+        }
+
+        // Live typing evaluation & Word highlighting
+        function onTypingInput() {
+            if (!testRunning) return;
+            const val = document.getElementById('typingInput').value;
+            const words = val.trim().split(/\s+/).filter(w => w.length > 0);
+            const curIdx = val.endsWith(' ') ? words.length : Math.max(0, words.length - 1);
+
+            document.getElementById('hudTypedWords').textContent = words.length;
+
+            let corr = 0;
+            let err = 0;
+            words.forEach((w, i) => {
+                const el = document.getElementById(`pw_${i}`);
+                if (el) {
+                    if (i < words.length - 1 || val.endsWith(' ')) {
+                        if (w.toLowerCase() === passageWords[i].toLowerCase()) {
+                            el.className = "passage-word word-correct";
+                            corr++;
+                        } else {
+                            el.className = "passage-word word-wrong";
+                            err++;
+                        }
+                    } else {
+                        el.className = "passage-word word-current";
+                    }
+                }
+            });
+
+            // Highlight current target word
+            if (curIdx < passageWords.length) {
+                const targetEl = document.getElementById(`pw_${curIdx}`);
+                if (targetEl) targetEl.className = "passage-word word-current";
+            }
+
+            document.getElementById('hudMistakes').textContent = err;
+            const durMins = parseInt(document.getElementById('selDuration').value) || 10;
+            const elapsed = Math.max(0.05, (durMins * 60 - timerSeconds) / 60);
+            const gross = Math.round(words.length / elapsed);
+            const net = Math.max(0, Math.round((words.length - err) / elapsed));
+            const acc = words.length ? Math.round((corr / words.length) * 100) : 100;
+
+            document.getElementById('hudGrossWpm').textContent = gross;
+            document.getElementById('hudNetWpm').textContent = net;
+            document.getElementById('hudAccuracy').textContent = `${acc}%`;
+        }
+
+        // Attach OTG Physical Keyboard Handler
+        window.onload = () => {
+            initDeviceId();
+            
+            // Check cached cloud exercises
+            const cached = localStorage.getItem('jh_steno_cached_exercises');
+            if (cached) {
+                try { exercisesList = JSON.parse(cached); } catch(e) {}
+            }
+            populateExerciseDropdown();
+
+            const typingArea = document.getElementById('typingInput');
+            typingArea.addEventListener('input', onTypingInput);
+
+            // Attach the OTG keyboard engine
+            window.OTGKeyboard.attach(
+                typingArea,
+                () => document.getElementById('selKeyboardLayout').value,
+                (key, evt) => {
+                    // Update OTG indicator on active keystrokes
+                    const badge = document.getElementById('badgeOtgKeyboard');
+                    badge.className = "otg-status-badge active";
+                    document.getElementById('lblOtgStatus').innerHTML = '<i class="fa-solid fa-keyboard"></i> OTG Keyboard: Connected';
+                }
+            );
+
+            // Register Service Worker for Android offline PWA
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            }
+        };
+    </script>
+</body>
+</html>
