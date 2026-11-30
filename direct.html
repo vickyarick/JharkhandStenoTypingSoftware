@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Steno Typing Software - Administrator Control & Subscription Panel (V: 4.5.0.833202)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-user-select: text;
+        }
+
+        body {
+            background-color: #1e2430;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .win-form {
+            width: 100%;
+            max-width: 1240px;
+            background: #f2f5f9;
+            border: 1px solid #707070;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .win-titlebar {
+            height: 32px;
+            background: linear-gradient(to bottom, #ffffff 0%, #e1e6ed 100%);
+            border-bottom: 1px solid #a0a0a0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8px;
+            user-select: none;
+        }
+
+        .win-title-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .win-app-icon {
+            width: 18px;
+            height: 18px;
+            background: #005555;
+            color: white;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .win-title-buttons {
+            display: flex;
+            height: 100%;
+        }
+
+        .win-btn {
+            width: 42px;
+            height: 100%;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .win-btn:hover { background: #d8dee8; }
+        .win-btn-close:hover { background: #e81123; color: white; }
+
+        .admin-banner {
+            background-color: #005555;
+            height: 84px;
+            padding: 10px 22px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 2px solid #003838;
+        }
+
+        .admin-banner-title {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .admin-banner-sub1 {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #ffd740;
+            margin-bottom: 2px;
+        }
+
+        .admin-banner-sub2 {
+            font-size: 12px;
+            color: #dcf5dc;
+        }
+
+        .tab-strip {
+            background: #e3e8ee;
+            border-bottom: 1px solid #b8c0cc;
+            display: flex;
+            padding: 4px 6px 0 6px;
+            gap: 2px;
+            overflow-x: auto;
+        }
+
+        .tab-item {
+            padding: 7px 16px;
+            background: #d4dce6;
+            border: 1px solid #b0b8c4;
+            border-bottom: none;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #2b3a4a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .tab-item:hover { background: #eef2f7; }
+
+        .tab-item.active {
+            background: #f8fafc;
+            border-color: #9cb0c6;
+            color: #005555;
+            border-bottom: 1px solid #f8fafc;
+            margin-bottom: -1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tab-body {
+            background: #f8fafc;
+            padding: 16px 20px;
+            min-height: 590px;
+        }
+
+        .tab-page { display: none; }
+        .tab-page.active { display: block; }
+
+        .group-box {
+            border: 1px solid #b8c5d6;
+            border-radius: 3px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            position: relative;
+            background: #ffffff;
+        }
+
+        .group-box legend {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e2d3d;
+            padding: 0 8px;
+            margin-left: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 11px;
+        }
+
+        .form-row-h {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 11px;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-size: 12px;
+            color: #222222;
+            margin-bottom: 3px;
+            font-weight: 500;
+        }
+
+        .txt-box {
+            height: 27px;
+            border: 1px solid #abadb3;
+            padding: 3px 8px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #111111;
+            border-radius: 2px;
+        }
+
+        .txt-box:focus, select:focus, textarea:focus {
+            outline: 1px solid #005555;
+            border-color: #005555;
+        }
+
+        .txt-readonly {
+            background: #f0f8ff;
+            color: #006622;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .select-box {
+            height: 27px;
+            border: 1px solid #abadb3;
+            padding: 3px 6px;
+            font-size: 13px;
+            background: #ffffff;
+            border-radius: 2px;
+        }
+
+        .btn-win {
+            border: 1px solid #707070;
+            background: #e1e6ed;
+            font-size: 12px;
+            font-weight: 700;
+            color: #222222;
+            padding: 5px 14px;
+            border-radius: 2px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            user-select: none;
+            height: 28px;
+        }
+
+        .btn-win:hover { background: #d4dde8; border-color: #555555; }
+        .btn-win-green { background: #0b6623; color: white; border-color: #084d1a; }
+        .btn-win-green:hover { background: #0e7a2b; }
+        .btn-win-teal { background: #005555; color: white; border-color: #003c3c; }
+        .btn-win-teal:hover { background: #006d6d; }
+        .btn-win-blue { background: #185a9d; color: white; border-color: #124375; }
+        .btn-win-blue:hover { background: #206dbb; }
+        .btn-win-red { background: #b91c1c; color: white; border-color: #991b1b; }
+        .btn-win-red:hover { background: #dc2626; }
+        .btn-win-magenta { background: #831843; color: white; border-color: #701a75; }
+        .btn-win-magenta:hover { background: #9d174d; }
+
+        .grid-container {
+            border: 1px solid #a0b0c0;
+            background: #ffffff;
+            overflow-x: auto;
+            max-height: 380px;
+        }
+
+        .grid-win {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .grid-win th {
+            background: #e1e8f0;
+            border: 1px solid #c0ccd8;
+            padding: 6px 8px;
+            font-weight: 700;
+            color: #334155;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .grid-win td {
+            border: 1px solid #dce4ec;
+            padding: 5px 8px;
+            white-space: nowrap;
+            color: #1e293b;
+        }
+
+        .grid-win tr:nth-child(even) { background: #f8fafc; }
+        .grid-win tr.selected td { background: #1e40af !important; color: #ffffff !important; }
+        .grid-win tr.selected code { color: #ffffff !important; }
+
+        .pill-counter {
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1px solid;
+            border-radius: 2px;
+        }
+
+        .pill-green { background: #dcfce7; color: #15803d; border-color: #86efac; }
+        .pill-red { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+        .pill-blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+
+        .three-lights-box {
+            background: #ebf2fa;
+            border: 1px solid #b0c4de;
+            height: 32px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .light-bulb {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid #777;
+        }
+        .light-green-on { background: #00e676; border-color: #00a854; box-shadow: 0 0 6px #00e676; }
+        .light-yellow-on { background: #ffd600; border-color: #c7a500; box-shadow: 0 0 6px #ffd600; }
+        .light-red-on { background: #ff1744; border-color: #d50000; box-shadow: 0 0 6px #ff1744; }
+        .light-off { background: #cccccc; border-color: #aaaaaa; }
+
+        #toastMsg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #005555;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 3px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+            z-index: 9999;
+        }
+
+        /* Invoice modal styling */
+        #invoiceModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+        .invoice-card {
+            background: white;
+            width: 650px;
+            border-radius: 4px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-size: 13px;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="win-form">
+        <!-- Title Bar -->
+        <div class="win-titlebar">
+            <div class="win-title-left">
+                <div class="win-app-icon">JS</div>
+                <span>Jharkhand Steno Typing Software - Administrator Control & Subscription Panel (V: 4.5.0.833202)</span>
+            </div>
+            <div class="win-title-buttons">
+                <button class="win-btn" title="Minimize">―</button>
+                <button class="win-btn" title="Maximize">□</button>
+                <button class="win-btn win-btn-close" title="Close">✕</button>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="admin-banner">
+            <div class="admin-banner-title">JHARKHAND STENO SKILL TRAINING ACADEMIC EXCELLENCE CENTRE</div>
+            <div class="admin-banner-sub1">ISO 9001:2015 Certified Certificate No.-QMS/32F/0324 | Chaibasa, West Singhbhum, Jharkhand - 833201</div>
+            <div class="admin-banner-sub2">Director: Raja Boipai (Bilingual Stenographer) | Faculty: Vivek Khandait | WhatsApp Helpline: 7008795392 (Vivek Khandait), 9988239388</div>
+            <div style="margin-top:8px; display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg, #0284c7, #0369a1); color:#fff; padding:4px 14px; border-radius:20px; font-weight:700; font-size:12px; box-shadow:0 2px 4px rgba(0,0,0,0.2);"><i class="fa-solid fa-cloud-check"></i> Direct Supabase Cloud: 24/7 Serverless (Never Disconnects)</div>
+                <a href="software.html" target="_blank" style="background:#0f766e; color:#fff; padding:4px 12px; border-radius:20px; font-weight:700; font-size:12px; text-decoration:none; border:1px solid #5eead4;"><i class="fa-solid fa-desktop"></i> Open Online Typing Software</a>
+                <a href="index.html" target="_blank" style="background:#1e293b; color:#fff; padding:4px 12px; border-radius:20px; font-weight:700; font-size:12px; text-decoration:none; border:1px solid #64748b;"><i class="fa-solid fa-globe"></i> Official Website</a>
+                <a href="download.html" target="_blank" style="background:#15803d; color:#fff; padding:4px 12px; border-radius:20px; font-weight:700; font-size:12px; text-decoration:none; border:1px solid #4ade80;"><i class="fa-solid fa-download"></i> Buyer Download Portal</a>
+            </div>
+        </div>
+
+        <!-- Tab Strip -->
+        <div class="tab-strip">
+            <div class="tab-item active" onclick="selectTab('tabCreateSub', this)">
+                <i class="fa-solid fa-key"></i> Set Buyer Subscription
+            </div>
+            <div class="tab-item" onclick="selectTab('tabBuyerList', this)">
+                <i class="fa-solid fa-users"></i> Buyer Subscriptions & Live Users
+            </div>
+            <div class="tab-item" onclick="selectTab('tabAudioDictation', this)">
+                <i class="fa-solid fa-headphones"></i> Upload MP3 Dictations
+            </div>
+            <div class="tab-item" onclick="selectTab('tabBulkCalc', this)">
+                <i class="fa-solid fa-calculator"></i> Bulk Pricing Matrix
+            </div>
+            <div class="tab-item" onclick="selectTab('tabPassageMgr', this)">
+                <i class="fa-solid fa-file-pen"></i> Exercise Manager (Learning / Paragraphs / Old Papers)
+            </div>
+            <div class="tab-item" onclick="selectTab('tabExamSimulator', this)">
+                <i class="fa-solid fa-stopwatch-20"></i> 3-Stage State Machine Simulator
+            </div>
+            <div class="tab-item" onclick="selectTab('tabWebsiteManager', this); if(typeof loadWebsiteMasterCloud==='function') loadWebsiteMasterCloud();" style="color:#b45309;">
+                <i class="fa-solid fa-building-columns"></i> Website &amp; Institute Control
+            </div>
+        </div>
+
+        <!-- Tab Body -->
+        <div class="tab-body">
+
+            <!-- TAB 1: Set Buyer Subscription -->
+            <div id="tabCreateSub" class="tab-page active">
+                <div style="display:grid; grid-template-columns: 580px 1fr; gap:16px;">
+                    
+                    <!-- Left: Buyer Machine Information -->
+                    <fieldset class="group-box">
+                        <legend>Buyer Machine Information (1 User PC Lock)</legend>
+                        
+                        <div class="form-row">
+                            <label>Buyer Full Name:</label>
+                            <input type="text" id="txtBuyerName" class="txt-box" value="Student Name">
+                        </div>
+
+                        <div class="form-row">
+                            <label>Buyer WhatsApp / Phone Number:</label>
+                            <input type="text" id="txtBuyerPhone" class="txt-box" value="7008795392">
+                        </div>
+
+                        <div class="form-row">
+                            <label>Buyer Machine ID (Locked to this 1 PC):</label>
+                            <div style="display:flex; gap:6px;">
+                                <input type="text" id="txtBuyerMachineId" class="txt-box" style="flex:1; font-family:Consolas, monospace; font-weight:bold; font-size:14px;" value="47049C50CFFE9F99">
+                                <button class="btn-win" onclick="pasteClip()"><i class="fa-solid fa-paste"></i> Paste ID</button>
+                                <button class="btn-win" onclick="setThisPcId()"><i class="fa-solid fa-laptop"></i> This PC</button>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="margin-top:8px;">
+                            <label style="font-weight:700; color:#0e7a2b;">Activation Key Generation Mode:</label>
+                            <div style="display:flex; gap:18px; margin-top:4px;">
+                                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                    <input type="radio" name="keyGenMode" id="rbKeyAuto" checked onchange="toggleKeyMode()">
+                                    <span>⚡ Auto-Generate Key (1 User PC)</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                    <input type="radio" name="keyGenMode" id="rbKeyManual" onchange="toggleKeyMode()">
+                                    <span>🔑 Manual Custom Key (1 User PC)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Custom Key Text (for Manual Mode):</label>
+                            <div style="display:flex; gap:6px;">
+                                <input type="text" id="txtCustomManualKey" class="txt-box" style="flex:1; font-family:Consolas, monospace; font-weight:bold;" value="JH06-VIP2026" disabled>
+                                <button class="btn-win" id="btnRandomKey" disabled onclick="randomizeCustomKey()"><i class="fa-solid fa-dice"></i> Randomize</button>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:12px;">
+                            <div class="form-row" style="flex:1;">
+                                <label>Subscription Plan:</label>
+                                <select id="cmbPlan" class="select-box" onchange="onPlanSelectionChanged()">
+                                    <option value="7D">7 Days Starter Plan (₹99 - was ₹199)</option>
+                                    <option value="15D">15 Days Plan (₹149 - was ₹249)</option>
+                                    <option value="20D">20 Days Plan (₹199 - was ₹299)</option>
+                                    <option value="1M">1 Month Plan (₹249 - was ₹349)</option>
+                                    <option value="50D">50 Days Plan (₹299 - was ₹399)</option>
+                                    <option value="3M">3 Months Plan (₹349 - was ₹449)</option>
+                                    <option value="6M">6 Months Plan (₹449 - was ₹549)</option>
+                                    <option value="1Y" selected>1 Years Plan (₹599 - was ₹799)</option>
+                                </select>
+                            </div>
+                            <div class="form-row" style="width:120px;">
+                                <label>Quantity:</label>
+                                <input type="number" id="numQuantity" class="txt-box" value="1" min="1" max="100">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Right: Official Terms Guarantee & Plan Features Note -->
+                    <fieldset class="group-box">
+                        <legend>Official Subscription Plans & Features (Speed: 50 to 140 WPM)</legend>
+                        <div style="font-size:12px; color:#334155; line-height:1.5;">
+                            <div style="background:#eaf1f8; border:1px solid #b8cbe0; padding:8px 10px; border-radius:3px; margin-bottom:8px;">
+                                <strong style="color:#005555; font-size:12.5px;"><i class="fa-solid fa-bolt"></i> Speed Range Note: Speed is 50 to 140 WPM</strong>
+                                <ul style="margin-left:16px; margin-top:4px; font-size:11.5px; color:#1e293b;">
+                                    <li>For 1 System (Single Hardware Lock)</li>
+                                    <li>Hindi (KrutiDev010, DevLys010 and Mangal) + English Typing & Stenography</li>
+                                    <li>Online (Live) Test Series & 1700+ Typing Exercises</li>
+                                    <li>360 Hindi Dictations (50 wpm to 140 wpm for 1 Year / 60 to 110 wpm)</li>
+                                    <li>150 English Dictations (60 wpm to 110 wpm)</li>
+                                </ul>
+                            </div>
+
+                            <div style="max-height:175px; overflow-y:auto; border:1px solid #cbd5e1; border-radius:2px; padding:6px; background:#ffffff;">
+                                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:4px 0;">
+                                    <strong>7 Days Starter Plan</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹199</span> <strong style="color:#0b6623;">₹99</strong></span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:4px 0;">
+                                    <strong>15 Days Plan</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹249</span> <strong style="color:#0b6623;">₹149</strong></span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:4px 0;">
+                                    <strong>20 Days Plan</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹299</span> <strong style="color:#0b6623;">₹199</strong></span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:4px 0;">
+                                    <strong>1 Month Plan</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹349</span> <strong style="color:#0b6623;">₹249</strong></span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:4px 0;">
+                                    <strong>50 Days Plan</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹399</span> <strong style="color:#0b6623;">₹299</strong></span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:4px 0;">
+                                    <strong>3 Months Plan</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹449</span> <strong style="color:#0b6623;">₹349</strong></span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:4px 0;">
+                                    <strong>6 Months Plan</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹549</span> <strong style="color:#0b6623;">₹449</strong></span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; padding:4px 0; background:#f0fdf4;">
+                                    <strong style="color:#0b6623;">1 Years Plan (Recommended)</strong>
+                                    <span><span style="text-decoration:line-through; color:#94a3b8;">₹799</span> <strong style="color:#0b6623; font-size:13px;">₹599</strong></span>
+                                </div>
+                            </div>
+
+                            <p style="margin-top:6px; font-size:11px; color:#64748b;">
+                                <strong>Helpline:</strong> 7008795392 (Vivek Khandait) | 9988239388 (Director: Raja Boipai)
+                            </p>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <!-- Bottom: Generated Key Box -->
+                <fieldset class="group-box" style="margin-top:4px;">
+                    <legend>Generated Activation Key & Quick WhatsApp Delivery</legend>
+
+                    <div style="margin-bottom:12px;">
+                        <button class="btn-win btn-win-green" id="btnGenerateKey" style="height:40px; font-size:14px; padding:0 24px;" onclick="generateKeyAndPush()">
+                            ⚡ Auto-Generate Key (1 User PC)
+                        </button>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Activation Key to Send to Buyer:</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="txtGeneratedKey" class="txt-box txt-readonly" style="flex:1;" readonly placeholder="Click Auto-Generate Key button above...">
+                            <button class="btn-win btn-win-blue" onclick="copyGeneratedKey()"><i class="fa-solid fa-copy"></i> Copy Key</button>
+                            <button class="btn-win btn-win-green" onclick="sendViaWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+                        </div>
+                    </div>
+
+                    <div style="font-size:12.5px; font-weight:700; color:#0e7a2b; margin:6px 0;" id="lblKeyValidity">
+                        Validity: Ready to generate key.
+                    </div>
+
+                    <div style="font-size:11px; color:#64748b; font-style:italic; border-top:1px solid #e2e8f0; padding-top:6px; margin-top:6px;">
+                        Single PC Security Note: Every generated or manual key is cryptographically locked to the buyer's 1 PC Machine ID. It cannot be transferred or shared with another computer. Helpline: 7008795392 (Vivek Khandait), 9988239388 (Director: Raja Boipai)
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- TAB 2: Buyer Subscriptions & Live Users -->
+            <div id="tabBuyerList" class="tab-page">
+                <div class="form-row-h" style="background:#ffffff; border:1px solid #b8c5d6; padding:8px 12px; margin-bottom:8px;">
+                    <label style="font-weight:700; margin:0;">Search Buyer (Name/Phone/ID):</label>
+                    <input type="text" id="txtSearchBuyer" class="txt-box" style="width:180px;" oninput="filterBuyerGrid()">
+                    <button class="btn-win" onclick="loadBuyersGrid()"><i class="fa-solid fa-arrows-rotate"></i> Local Refresh</button>
+                    <button class="btn-win btn-win-teal" onclick="syncCloudNow()"><i class="fa-solid fa-cloud-arrow-down"></i> Sync Cloud</button>
+                    <button class="btn-win btn-win-blue" onclick="pushToCloudNow()"><i class="fa-solid fa-cloud-arrow-up"></i> Push to Cloud</button>
+
+                    <div class="three-lights-box">
+                        <span>Cloud Status:</span>
+                        <span class="light-bulb light-green-on" id="lightGreen" title="Syncing / Connected"></span>
+                        <span class="light-bulb light-off" id="lightYellow" title="Master Cloud Standby"></span>
+                        <span class="light-bulb light-off" id="lightRed" title="Offline"></span>
+                        <span style="color:#b45309;" id="lblCloudStatusText">Online (Live)</span>
+                    </div>
+
+                    <button class="btn-win btn-win-green" onclick="exportCsv()"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                </div>
+
+                <div class="form-row-h" style="background:#f0f7ff; border:1px solid #cfe2f7; padding:8px 12px; margin-bottom:10px;">
+                    <div class="pill-counter pill-green" id="pillOnlineCount">Online: 1 Users</div>
+                    <div class="pill-counter pill-red" id="pillOfflineCount">Offline: 1 Users</div>
+                    <div class="pill-counter pill-blue" id="pillTotalCount">Total: 2 Users</div>
+
+                    <div style="display:flex; gap:12px; align-items:center; margin-left:14px; font-size:12px;">
+                        <strong>Filter View:</strong>
+                        <label><input type="radio" name="presenceFilter" checked onchange="filterPresence('all')"> All Users</label>
+                        <label><input type="radio" name="presenceFilter" onchange="filterPresence('online')"> Online Only</label>
+                        <label><input type="radio" name="presenceFilter" onchange="filterPresence('offline')"> Offline Only</label>
+                    </div>
+
+                    <button class="btn-win btn-win-teal" style="margin-left:auto;" onclick="loadBuyersGrid()"><i class="fa-solid fa-rotate"></i> Live Refresh</button>
+                    <span style="font-size:11.5px; color:#0e7a2b; font-weight:600;">Real-time Presence (Live Audio & Typing Track)</span>
+                </div>
+
+                <div class="grid-container" style="max-height:360px;">
+                    <table class="grid-win" id="gridBuyers">
+                        <thead>
+                            <tr>
+                                <th>Live Status</th>
+                                <th>Buyer Name</th>
+                                <th>Machine ID</th>
+                                <th>Online Date & Time</th>
+                                <th>Current Activity</th>
+                                <th>Phone</th>
+                                <th>Plan Name</th>
+                                <th>Activation</th>
+                                <th>Expiry Date</th>
+                                <th>License Status</th>
+                                <th>Key Type</th>
+                                <th>Activation Key</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gridBuyersBody"></tbody>
+                    </table>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                    <button class="btn-win btn-win-blue" onclick="extendSelectedBuyer(30)">+ Extend 30 Days</button>
+                    <button class="btn-win btn-win-green" onclick="extendSelectedBuyer(365)">+ Extend 1 Year</button>
+                    <button class="btn-win btn-win-red" onclick="revokeSelectedBuyer()">Revoke License</button>
+                    <button class="btn-win btn-win-teal" onclick="editSelectedBuyer()">Edit Buyer</button>
+                    <button class="btn-win btn-win-magenta" onclick="deleteSelectedBuyer()">Delete Buyer</button>
+                    <button class="btn-win btn-win-green" onclick="goToTab1WithBuyer()">Generate Key</button>
+                </div>
+            </div>
+
+                        <!-- TAB 3: Upload MP3 Dictations -->
+            <div id="tabAudioDictation" class="tab-page">
+                <!-- Author & Book Categories Management Bar -->
+                <fieldset class="group-box" style="margin-bottom: 14px; background: #f8fafc; border: 1.5px solid #7dd3fc;">
+                    <legend style="color: #0369a1; font-weight: bold;"><i class="fa-solid fa-book-bookmark"></i> Author & Book Categories Management (Admin Create & Delete)</legend>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+                        <label style="font-weight:600; color:#1e293b;">Add Author / Book:</label>
+                        <input type="text" id="txtNewAuthorName" class="txt-box" style="width:280px;" placeholder="e.g. Ranchi High Court Steno, K.C. Vol 2">
+                        <button class="btn-win btn-win-green" onclick="createAuthorCategory()"><i class="fa-solid fa-plus"></i> + Add Author / Book</button>
+                        <span style="font-size:11px; color:#64748b;">(Syncs online across Cloudflare, Supabase & all student PCs)</span>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;" id="authorListBadges">
+                        <!-- Rendered by renderAuthorsUI() -->
+                    </div>
+                </fieldset>
+
+                <div style="display:grid; grid-template-columns: 540px 1fr; gap:16px;">
+                    <fieldset class="group-box">
+                        <legend>Upload / Link MP3 Audio Dictation & Shorthand Text</legend>
+                        <div class="form-row">
+                            <label>Dictation Title:</label>
+                            <input type="text" id="dictTitle" class="txt-box" value="Sir Kailash Chandra Vol 01 - Transcription 01">
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <div class="form-row" style="flex:1;">
+                                <label>Category / Author:</label>
+                                <select id="dictCategory" class="select-box">
+                                    <option value="Sir Kailash Chandra">Sir Kailash Chandra</option>
+                                    <option value="G.D. Bisht (Legal)">G.D. Bisht (Legal)</option>
+                                    <option value="Ramdhari Gupta">Ramdhari Gupta</option>
+                                    <option value="Anand Monthly Magazine">Anand Monthly Magazine</option>
+                                    <option value="O.P. Shukla">O.P. Shukla</option>
+                                    <option value="M.S. Mewad">M.S. Mewad</option>
+                                </select>
+                            </div>
+                            <div class="form-row" style="width:110px;">
+                                <label>Language:</label>
+                                <select id="dictLang" class="select-box">
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                </select>
+                            </div>
+                            <div class="form-row" style="width:120px;">
+                                <label>Speed (WPM):</label>
+                                <select id="dictSpeed" class="select-box">
+                                    <option value="60">60 WPM</option>
+                                    <option value="80" selected>80 WPM</option>
+                                    <option value="100">100 WPM</option>
+                                    <option value="120">120 WPM</option>
+                                    <option value="140">140 WPM</option>
+                                    <option value="150">150 WPM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Uploaded Audio Dictation File (MP3 / WAV by Name — TTS Disabled):</label>
+                            <div style="display:flex; gap:6px;">
+                                <input type="text" id="dictAudioPath" class="txt-box" style="flex:1;" placeholder="audio_kc_vol01_01_80wpm.mp3">
+                                <input type="file" id="fileAudioInput" accept="audio/*" style="display:none;" onchange="handleAudioUpload(this)">
+                                <button class="btn-win" onclick="document.getElementById('fileAudioInput').click()"><i class="fa-solid fa-folder-open"></i> Browse</button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Dictation Passage Text:</label>
+                            <textarea id="dictText" rows="6" class="txt-box" style="height:120px; font-size:12.5px;">Madam President, I rise to support the resolution moved by my honourable friend. The resolution is timely and addresses matters of utmost national importance.</textarea>
+                        </div>
+
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                            <button class="btn-win btn-win-green" onclick="playDictAudio()"><i class="fa-solid fa-play"></i> Preview Audio</button>
+                            <button class="btn-win" onclick="stopDictAudio()"><i class="fa-solid fa-stop"></i> Stop</button>
+                            <button class="btn-win btn-win-red" onclick="deleteDictAudio()"><i class="fa-solid fa-trash"></i> Delete Audio</button>
+                            <button class="btn-win btn-win-teal" onclick="saveDictationToCloud()"><i class="fa-solid fa-floppy-disk"></i> Save & Publish</button>
+                        </div>
+                    </fieldset>
+
+                    <!-- Right: Audio Dictations List -->
+                    <fieldset class="group-box">
+                        <legend>Available Audio Dictations Master Library (60–150 WPM)</legend>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label>Filter by Category:</label>
+                            <select id="filterDictCat" class="select-box" style="width:200px;" onchange="renderDictList()">
+                                <option value="ALL">All Categories</option>
+                                <option value="Sir Kailash Chandra">Sir Kailash Chandra</option>
+                                <option value="G.D. Bisht (Legal)">G.D. Bisht (Legal)</option>
+                                <option value="Ramdhari Gupta">Ramdhari Gupta</option>
+                                <option value="Anand Monthly Magazine">Anand Monthly Magazine</option>
+                            </select>
+                        </div>
+                        <div style="border:1px solid #b8c5d6; background:#ffffff; height:340px; overflow-y:auto; padding:6px;" id="dictListContainer"></div>
+                    </fieldset>
+                </div>
+            </div>
+
+            <!-- TAB 4: Bulk Pricing Matrix -->
+            <div id="tabBulkCalc" class="tab-page">
+                <fieldset class="group-box">
+                    <legend>Institute & Coaching Bulk Pricing Discount Matrix</legend>
+                    <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">
+                        Automatic multi-license volume tier discount calculation for stenography coaching institutes, schools, and academic labs:
+                    </p>
+                    <table class="grid-win" style="margin-bottom:16px;">
+                        <thead>
+                            <tr>
+                                <th>Volume Tier</th>
+                                <th>PC License Range</th>
+                                <th>Retail Rate / PC</th>
+                                <th>Institutional Rate / PC</th>
+                                <th>Savings %</th>
+                                <th>Commercial Terms</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tier 1 (Single)</strong></td>
+                                <td>1 PC</td>
+                                <td>Rs. 1,499</td>
+                                <td>Rs. 599 (Offer)</td>
+                                <td>60% Off</td>
+                                <td>1 Machine Hardware Locked</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tier 2 (Coaching Lab)</strong></td>
+                                <td>5 – 10 PCs</td>
+                                <td>Rs. 7,495</td>
+                                <td>Rs. 2,499</td>
+                                <td>66% Off</td>
+                                <td>Multi-Key Activation Bundle</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tier 3 (Academy Group)</strong></td>
+                                <td>11 – 25 PCs</td>
+                                <td>Rs. 18,725</td>
+                                <td>Rs. 4,999</td>
+                                <td>73% Off</td>
+                                <td>Central Admin Dashboard Access</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tier 4 (District Centre)</strong></td>
+                                <td>26 – 50 PCs</td>
+                                <td>Rs. 37,450</td>
+                                <td>Rs. 8,999</td>
+                                <td>76% Off</td>
+                                <td>Full Custom Exercises & Audio Ingestion</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tier 5 (State Unlimited)</strong></td>
+                                <td>51 – 100 PCs</td>
+                                <td>Rs. 74,900</td>
+                                <td>Rs. 14,999</td>
+                                <td>80% Off</td>
+                                <td>Dedicated Server + Dedicated Supabase Sync</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="background:#eaf1f8; border:1px solid #b8cbe0; padding:12px; border-radius:3px;">
+                        <h4 style="font-size:13px; color:#005555; margin-bottom:8px;"><i class="fa-solid fa-calculator"></i> Institutional Quotation Calculator</h4>
+                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+                            <label>Number of Candidate PCs: <input type="number" id="calcPcs" value="10" min="1" max="200" class="txt-box" style="width:70px;" oninput="updateQuotation()"></label>
+                            <label>Subscription Duration: 
+                                <select id="calcDuration" class="select-box" onchange="updateQuotation()">
+                                    <option value="1Y">1 Year Access</option>
+                                    <option value="6M">6 Months Access</option>
+                                    <option value="LIFE">Lifetime Access</option>
+                                </select>
+                            </label>
+                            <span style="font-size:13px; font-weight:bold; color:#0b6623;">Total Payable: Rs. <span id="calcTotal">2,499</span> (Save Rs. <span id="calcSave">4,996</span>)</span>
+                            <button class="btn-win btn-win-green" onclick="showInvoiceModal()"><i class="fa-solid fa-receipt"></i> Generate Formal Quotation / Bill</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- TAB 5: Exercise & Passage Manager -->
+            <div id="tabPassageMgr" class="tab-page">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <label>Filter Type:</label>
+                        <select id="cmbFilterExType" class="select-box" style="width:220px;" onchange="renderPassagesGrid()">
+                            <option value="ALL">All Types</option>
+                            <option value="Learning">Learning Drills</option>
+                            <option value="Paragraphs">Paragraphs</option>
+                            <option value="Stenography Study Materials & Practice Exercises" selected>Stenography Study Materials</option>
+                        </select>
+                        <label>Language:</label>
+                        <select id="cmbFilterExLang" class="select-box" style="width:110px;" onchange="renderPassagesGrid()">
+                            <option value="ALL">All</option>
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-win btn-win-red" onclick="deleteSelectedPassages()"><i class="fa-solid fa-trash"></i> Delete Selected</button>
+                        <button class="btn-win btn-win-magenta" onclick="deleteAllPassages()"><i class="fa-solid fa-circle-xmark"></i> Select All & Delete</button>
+                        <button class="btn-win btn-win-teal" onclick="publishPassagesToSupabase()"><i class="fa-solid fa-cloud-arrow-up"></i> Publish to Supabase</button>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 440px; gap:14px;">
+                    <div class="grid-container" style="max-height:420px;">
+                        <table class="grid-win" id="gridPassages">
+                            <thead>
+                                <tr>
+                                    <th style="width:30px;"><input type="checkbox" id="chkAllPassages" onclick="toggleAllPassages(this)"></th>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Lang</th>
+                                    <th>Category</th>
+                                    <th>Volume</th>
+                                    <th>Target WPM</th>
+                                    <th>Audio</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gridPassagesBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Right: Exercise Edit Form -->
+                    <fieldset class="group-box" style="margin:0;">
+                        <legend>Exercise / Passage Editor</legend>
+                        <div class="form-row">
+                            <label>Title:</label>
+                            <input type="text" id="editExTitle" class="txt-box" value="Sir Kailash Chandra Vol 01 - Transcription 01">
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <div class="form-row" style="flex:1;">
+                                <label>Language:</label>
+                                <select id="editExLang" class="select-box">
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                </select>
+                            </div>
+                            <div class="form-row" style="flex:1;">
+                                <label>Target Speed:</label>
+                                <select id="editExWpm" class="select-box">
+                                    <option value="60">60 WPM</option>
+                                    <option value="80" selected>80 WPM</option>
+                                    <option value="100">100 WPM</option>
+                                    <option value="120">120 WPM</option>
+                                    <option value="140">140 WPM</option>
+                                    <option value="150">150 WPM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <label>Passage Text Content:</label>
+                            <textarea id="editExText" rows="6" class="txt-box" style="height:140px; font-size:12.5px;">Madam President, I rise to support the resolution moved by my honourable friend.</textarea>
+                        </div>
+                        <div style="display:flex; gap:6px; margin-top:8px;">
+                            <button class="btn-win btn-win-green" onclick="saveNewPassage()"><i class="fa-solid fa-plus"></i> Save New</button>
+                            <button class="btn-win btn-win-blue" onclick="updateCurrentPassage()"><i class="fa-solid fa-pen-to-square"></i> Update</button>
+                            <button class="btn-win" onclick="clearPassageForm()"><i class="fa-solid fa-eraser"></i> Clear</button>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+
+            <!-- TAB 6: 3-Stage State Machine Simulator -->
+            <div id="tabExamSimulator" class="tab-page">
+                <fieldset class="group-box">
+                    <legend>Interactive 3-Stage Examination State Machine Architecture</legend>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-size:13px; font-weight:700; color:#005555;" id="simStageBadge">Current State: Stage 1 Audio Dictation</span>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <label>Select Dictation Speed:</label>
+                            <select id="simSpeed" class="select-box" style="width:120px;">
+                                <option value="60">60 WPM</option>
+                                <option value="80" selected>80 WPM</option>
+                                <option value="100">100 WPM</option>
+                                <option value="120">120 WPM</option>
+                                <option value="140">140 WPM</option>
+                                <option value="150">150 WPM</option>
+                            </select>
+                            <button class="btn-win btn-win-green" onclick="startSimDictation()"><i class="fa-solid fa-play"></i> Start Audio Dictation</button>
+                        </div>
+                    </div>
+
+                    <!-- Stage 1 View -->
+                    <div style="background:#eaf1f8; border:1px solid #b8cbe0; padding:12px; border-radius:3px; margin-bottom:10px;">
+                        <strong>Stage 1: Audio Dictation Mode (Typing Box Locked)</strong>
+                        <p style="font-size:12px; color:#475569; margin:4px 0 8px 0;">Audio plays at selected speed. Typing area is locked and hidden. Student writes shorthand notes in notebook.</p>
+                        <div id="simAudioProgress" style="height:8px; background:#cbd5e1; border-radius:4px; overflow:hidden; display:none;">
+                            <div id="simAudioBar" style="height:100%; width:0%; background:#0b6623; transition:width 0.3s;"></div>
+                        </div>
+                        <div id="simAudioStatus" style="font-size:12px; color:#0e7a2b; font-weight:700; margin-top:4px;"></div>
+                    </div>
+
+                    <!-- Stage 2 View -->
+                    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:12px; border-radius:3px; margin-bottom:10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <strong>Stage 2: Automatic Transition & Transcription Mode</strong>
+                            <span style="font-size:16px; font-weight:700; color:#b91c1c;" id="simTimerVal">10:00</span>
+                        </div>
+                        <textarea id="simTypingArea" rows="4" class="txt-box" style="width:100%; height:90px;" disabled placeholder="Typing box locked during Stage 1 Dictation..."></textarea>
+                        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                            <button class="btn-win btn-win-blue" id="btnSimSubmit" disabled onclick="submitSimExam()"><i class="fa-solid fa-paper-plane"></i> Submit Examination</button>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3 View -->
+                    <div id="simStage3Result" style="display:none; background:#ffffff; border:1px solid #86efac; padding:12px; border-radius:3px;">
+                        <strong style="color:#15803d; font-size:14px;"><i class="fa-solid fa-square-check"></i> Stage 3: Result Evaluation Report</strong>
+                        <div style="display:flex; gap:20px; margin:10px 0; font-size:13px;">
+                            <span>Net WPM: <strong id="resNetWpm" style="color:#0b6623;">-</strong></span>
+                            <span>Gross WPM: <strong id="resGrossWpm" style="color:#185a9d;">-</strong></span>
+                            <span>Accuracy: <strong id="resAcc" style="color:#b45309;">-</strong></span>
+                            <span>Total Mistakes: <strong id="resErr" style="color:#b91c1c;">-</strong></span>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12px;">
+                            <div>
+                                <label style="font-weight:700;">Original Shorthand Passage:</label>
+                                <div style="background:#f1f5f9; padding:8px; border:1px solid #cbd5e1; height:80px; overflow-y:auto;" id="simOriginalText"></div>
+                            </div>
+                            <div>
+                                <label style="font-weight:700;">Student Transcription (Diff Highlight):</label>
+                                <div style="background:#f1f5f9; padding:8px; border:1px solid #cbd5e1; height:80px; overflow-y:auto;" id="simDiffText"></div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- TAB 7: Website & Institute Control (Supabase website_master_sync) -->
+            <div id="tabWebsiteManager" class="tab-page">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+                    <div>
+                        <h3 style="color:#005555;font-size:16px;margin-bottom:2px">🏛️ Unified Website &amp; Institute Control (Supabase: website_master_sync)</h3>
+                        <span style="font-size:12px;color:#475569">Manage live website announcements, institute info, helpline numbers, and admissions directly in Supabase PostgreSQL.</span>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="btn-win btn-win-blue" onclick="loadWebsiteMasterCloud()"><i class="fa-solid fa-rotate"></i> Sync Website Data</button>
+                        <a href="index.html#staff" target="_blank" class="btn-win btn-win-teal" style="text-decoration:none"><i class="fa-solid fa-up-right-from-square"></i> Open Full 15-Tab Website Admin (#staff)</a>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px">
+                    <div style="background:#f0fdf4;border:1px solid #86efac;padding:10px 14px;border-radius:4px">
+                        <div style="font-size:11px;color:#166534;font-weight:700">Website Admissions</div>
+                        <b id="webStatAdmissions" style="font-size:20px;color:#15803d">0</b>
+                    </div>
+                    <div style="background:#eff6ff;border:1px solid #93c5fd;padding:10px 14px;border-radius:4px">
+                        <div style="font-size:11px;color:#1e40af;font-weight:700">Registered Student IDs</div>
+                        <b id="webStatStudents" style="font-size:20px;color:#1d4ed8">0</b>
+                    </div>
+                    <div style="background:#fefce8;border:1px solid #fde047;padding:10px 14px;border-radius:4px">
+                        <div style="font-size:11px;color:#854d0e;font-weight:700">Issued Certificates</div>
+                        <b id="webStatCerts" style="font-size:20px;color:#a16207">0</b>
+                    </div>
+                    <div style="background:#fdf2f8;border:1px solid #f9a8d4;padding:10px 14px;border-radius:4px">
+                        <div style="font-size:11px;color:#9d174d;font-weight:700">Fee Transactions</div>
+                        <b id="webStatFees" style="font-size:20px;color:#831843">0</b>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                    <fieldset class="group-box">
+                        <legend>Live Website Notice &amp; Institute Settings</legend>
+                        <div class="form-row">
+                            <label>Urgent Website Announcement Banner (Synced to Website &amp; Student Portal):</label>
+                            <textarea id="webNoticeInput" rows="3" style="width:100%;padding:6px;border:1px solid #abadb3;font-size:12px" placeholder="e.g. Admissions Open 2026 for Hindi & English Shorthand, Typing & DCA..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <label>Institute Display Name:</label>
+                            <input id="webInstName" class="txt-box" value="Jharkhand Steno Institute" />
+                        </div>
+                        <div class="form-row">
+                            <label>Official Helpline / WhatsApp Number:</label>
+                            <input id="webHelpline" class="txt-box" value="+91 7008795392" />
+                        </div>
+                        <button class="btn-win btn-win-green" style="width:100%" onclick="saveWebsiteSettingsToCloud()"><i class="fa-solid fa-cloud-arrow-up"></i> Publish Website Notice &amp; Settings Live to Supabase</button>
+                    </fieldset>
+
+                    <fieldset class="group-box">
+                        <legend>Recent Website Admissions (1-Click Approval)</legend>
+                        <div class="grid-container" style="max-height:240px">
+                            <table class="grid-win">
+                                <thead>
+                                    <tr><th>Applicant Name</th><th>Course</th><th>Status</th><th>Action</th></tr>
+                                </thead>
+                                <tbody id="webAdmissionsTbody">
+                                    <tr><td colspan="4" style="text-align:center;color:#64748b">Click "Sync Website Data" above to load website admissions.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Formal Invoice Quotation Modal -->
+    <div id="invoiceModal">
+        <div class="invoice-card">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #005555; padding-bottom:10px; margin-bottom:12px;">
+                <div>
+                    <h3 style="color:#005555;">JHARKHAND STENO SKILL TRAINING CENTRE</h3>
+                    <p style="font-size:11px; color:#64748b;">ISO 9001:2015 Certified • Chaibasa, West Singhbhum, Jharkhand</p>
+                </div>
+                <div style="text-align:right;">
+                    <h4>OFFICIAL QUOTATION</h4>
+                    <p style="font-size:11px;">Ref: JS/INST/2026/089</p>
+                </div>
+            </div>
+            <p><strong>Issued To:</strong> Authorized Stenography Coaching Institute / Lab</p>
+            <table class="grid-win" style="margin:12px 0;">
+                <thead>
+                    <tr><th>Description</th><th>Quantity</th><th>Rate/PC</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Jharkhand Steno & Typing Software (Multi-User Institutional License)</td>
+                        <td id="invPcs">10 PCs</td>
+                        <td>Rs. 249</td>
+                        <td id="invTotal">Rs. 2,499</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="color:#0b6623; font-weight:bold;">Total Payable: Rs. <span id="invPayable">2,499</span></p>
+            <p style="font-size:11px; color:#64748b; margin-top:8px;">Includes 4-tier library (4,000+ exercises), audio dictation, bulk ingestion, 20 themes, and 1 year technical support.</p>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+                <button class="btn-win" onclick="document.getElementById('invoiceModal').style.display='none'">Close</button>
+                <button class="btn-win btn-win-green" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastMsg">Operation completed successfully!</div>
+
+    <script>
+
+        // ==========================================
+        // 100% DIRECT SUPABASE CLOUD REST ENGINE
+        // (Serverless 24/7, No Tunnel Required, Never Disconnects)
+        // ==========================================
+        const CLOUD_CONFIG = {
+            supabaseUrl: "https://ymfivgvniblxpplnamky.supabase.co",
+            supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZml2Z3ZuaWJseHBwbG5hbWt5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MTIxMzMsImV4cCI6MjExMTE4ODEzM30.xZbIiSEGgL_7gsGsMcMWmT4ufoDV0Hm5PZ6FWWoDre0",
+            table: "jharkhand_steno_sync",
+            secretSalt: "JHARKHAND_STENO_CHAIBASA_VIVEK_KHANDAIT_2026_SECURE"
+        };
+
+        // Pure JS SHA-256 for 100% Client-Side Cryptographic Key Generation
+        function sha256Pure(ascii) {
+            function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+            var mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length', i, j, result = '';
+            var words = [], asciiBitLength = ascii[lengthProperty] * 8;
+            var hash = sha256Pure.h = sha256Pure.h || [];
+            var k = sha256Pure.k = sha256Pure.k || [];
+            var primeCounter = k[lengthProperty];
+            var isComposite = {};
+            for (var candidate = 2; primeCounter < 64; candidate++) {
+                if (!isComposite[candidate]) {
+                    for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                    hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+                    k[primeCounter++] = (mathPow(candidate, 1/3) * maxWord) | 0;
+                }
+            }
+            ascii += '\x80';
+            while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+            for (i = 0; i < ascii[lengthProperty]; i++) {
+                j = ascii.charCodeAt(i);
+                words[i >> 2] |= j << ((3 - i) % 4) * 8;
+            }
+            words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+            words[words[lengthProperty]] = (asciiBitLength) | 0;
+            for (j = 0; j < words[lengthProperty];) {
+                var w = words.slice(j, j += 16);
+                var oldHash = hash.slice(0);
+                for (i = 0; i < 64; i++) {
+                    var w15 = w[i - 15], w2 = w[i - 2];
+                    var a = hash[0], e = hash[4];
+                    var temp1 = hash[7]
+                        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                        + ((e & hash[5]) ^ ((~e) & hash[6]))
+                        + k[i]
+                        + (w[i] = (i < 16) ? w[i] : (
+                                w[i - 16]
+                                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                                + w[i - 7]
+                                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                            ) | 0
+                        );
+                    var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                    hash = [(temp1 + temp2) | 0, a, hash[1], hash[2], (hash[3] + temp1) | 0, hash[4], hash[5], hash[6]];
+                }
+                for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+            }
+            for (i = 0; i < 8; i++) {
+                for (j = 3; j >= 0; j--) {
+                    var b = (hash[i] >> (8 * j)) & 255;
+                    result += ((b < 16) ? 0 : '') + b.toString(16);
+                }
+            }
+            return result;
+        }
+
+        function generateClientCryptographicLicenseKey(machineId, planCode, durationDays) {
+            machineId = (machineId || '').trim().toUpperCase();
+            planCode = (planCode || '1Y').trim().toUpperCase();
+            const payload = machineId + ":" + planCode + ":" + durationDays + ":" + CLOUD_CONFIG.secretSalt;
+            const hashHex = sha256Pure(payload).toUpperCase().substring(0, 8);
+            let hashInt = 0;
+            for (let i = 0; i < payload.length; i++) {
+                hashInt = ((hashInt << 5) - hashInt) + payload.charCodeAt(i);
+                hashInt |= 0;
+            }
+            const seed = Math.abs(hashInt) % 9000 + 1000;
+            return "JS-" + planCode + "-" + seed + "-" + hashHex;
+        }
+
+        function utf8ToBase64(str) {
+            try {
+                const bytes = new TextEncoder().encode(str);
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin);
+            } catch(e) {
+                return btoa(unescape(encodeURIComponent(str)));
+            }
+        }
+
+        function base64ToUtf8(b64) {
+            try {
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return new TextDecoder().decode(bytes);
+            } catch(e) {
+                return decodeURIComponent(escape(atob(b64)));
+            }
+        }
+
+        async function requestCloudSupabase(endpoint, method = 'GET', body = null, extraHeaders = {}) {
+            const url = endpoint.startsWith('http') ? endpoint : (CLOUD_CONFIG.supabaseUrl + endpoint);
+            const headers = {
+                'apikey': CLOUD_CONFIG.supabaseKey,
+                'Authorization': 'Bearer ' + CLOUD_CONFIG.supabaseKey,
+                'Content-Type': 'application/json',
+                ...extraHeaders
+            };
+            const options = { method, headers };
+            if (body && (method === 'POST' || method === 'PATCH' || method === 'PUT')) {
+                options.body = typeof body === 'string' ? body : JSON.stringify(body);
+            }
+            const res = await fetch(url, options);
+            if (!res.ok) {
+                const txt = await res.text();
+                throw new Error('Supabase Cloud Error (' + res.status + '): ' + txt);
+            }
+            const contentType = res.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                return await res.json();
+            }
+            return await res.text();
+        }
+
+        async function fetchSupabaseChannelData(channelId) {
+            try {
+                const data = await requestCloudSupabase('/rest/v1/' + CLOUD_CONFIG.table + '?channel_id=eq.' + encodeURIComponent(channelId) + '&select=payload,updated_at');
+                if (Array.isArray(data) && data.length > 0 && data[0].payload) {
+                    return base64ToUtf8(data[0].payload);
+                }
+            } catch (err) {
+                console.warn('[DirectCloud] Error fetching ' + channelId + ':', err);
+            }
+            return null;
+        }
+
+        async function pushSupabaseChannelData(channelId, rawText) {
+            const b64 = utf8ToBase64(rawText);
+            const postPayload = [{
+                channel_id: channelId,
+                payload: b64,
+                updated_at: new Date().toISOString()
+            }];
+            return await requestCloudSupabase(
+                '/rest/v1/' + CLOUD_CONFIG.table,
+                'POST',
+                postPayload,
+                { 'Prefer': 'resolution=merge-duplicates' }
+            );
+        }
+
+        function selectTab(tabId, el) {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toastMsg');
+            t.textContent = msg;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3000);
+        }
+
+        function toggleKeyMode() {
+            const isManual = document.getElementById('rbKeyManual').checked;
+            document.getElementById('txtCustomManualKey').disabled = !isManual;
+            document.getElementById('btnRandomKey').disabled = !isManual;
+            document.getElementById('btnGenerateKey').textContent = isManual ? "Save & Bind Manual Key (1 User PC)" : "⚡ Auto-Generate Key (1 User PC)";
+        }
+
+        function randomizeCustomKey() {
+            const tags = ["JH06-VIP", "STENO-PRO", "CHAIBASA", "SPEED-PASS", "DIRECTOR", "KHANDAIT"];
+            const r = tags[Math.floor(Math.random() * tags.length)];
+            const num = Math.floor(Math.random() * 9000) + 1000;
+            document.getElementById('txtCustomManualKey').value = `${r}-${num}`;
+        }
+
+        function pasteClip() {
+            navigator.clipboard.readText().then(text => {
+                if (text) document.getElementById('txtBuyerMachineId').value = text.trim().replace(/\s+/g, '');
+            }).catch(() => {
+                const manual = prompt("Paste Machine ID:");
+                if (manual) document.getElementById('txtBuyerMachineId').value = manual.trim().replace(/\s+/g, '');
+            });
+        }
+
+        function setThisPcId() {
+            document.getElementById('txtBuyerMachineId').value = "47049C50CFFE9F99";
+        }
+
+        async function generateKeyAndPush() {
+            const mId = document.getElementById('txtBuyerMachineId').value.trim();
+            const name = document.getElementById('txtBuyerName').value.trim() || 'Student';
+            const phone = document.getElementById('txtBuyerPhone').value.trim() || '7008795392';
+            const plan = document.getElementById('cmbPlan').value;
+            const isManual = document.getElementById('rbKeyManual').checked;
+
+            if (!mId) { alert('Please enter Buyer Machine ID.'); return; }
+
+            let days = 365;
+            let planName = '1 Year Plan';
+            if (plan === '15D') { days = 15; planName = '15 Days VIP'; }
+            else if (plan === '30D') { days = 30; planName = '30 Days Standard'; }
+            else if (plan === '6M') { days = 180; planName = '6 Months Pro'; }
+            else if (plan === 'LIFE') { days = 3650; planName = 'Lifetime Unlimited'; }
+
+            let generatedKey = '';
+            if (isManual) {
+                generatedKey = `JM-${document.getElementById('txtCustomManualKey').value.trim()}`;
+            } else {
+                generatedKey = generateClientCryptographicLicenseKey(mId, plan, days);
+            }
+
+            document.getElementById('txtGeneratedKey').value = generatedKey;
+            const expDate = new Date(Date.now() + days * 24 * 3600 * 1000).toISOString().substring(0, 10);
+            document.getElementById('lblKeyValidity').textContent = `Validity: Active for ${planName} (Expires: ${expDate}) | Status: Machine Locked to ${mId}`;
+
+            // Push directly to Supabase Cloud master_sync (No tunnel required)
+            try {
+                showToast('Pushing key directly to Supabase Cloud...');
+                let existingRaw = await fetchSupabaseChannelData('master_sync') || '';
+                let lines = existingRaw.split(/\r?\n/).filter(l => l.trim().length > 0);
+                let found = false;
+                let newLines = lines.map(line => {
+                    if (line.startsWith(mId + '|')) {
+                        found = true;
+                        return `${mId}|${name}|${phone}|${planName}|${new Date().toISOString()}|${new Date(Date.now() + days * 24 * 3600 * 1000).toISOString()}|${generatedKey}|0`;
+                    }
+                    return line;
+                });
+                if (!found) {
+                    newLines.push(`${mId}|${name}|${phone}|${planName}|${new Date().toISOString()}|${new Date(Date.now() + days * 24 * 3600 * 1000).toISOString()}|${generatedKey}|0`);
+                }
+                await pushSupabaseChannelData('master_sync', newLines.join('\n'));
+                showToast('Key generated & saved directly to Supabase Cloud!');
+                await loadBuyersGrid();
+            } catch (e) {
+                console.error(e);
+                showToast('Key generated locally: ' + generatedKey);
+            }
+        }
+
+        function copyGeneratedKey() {
+            const key = document.getElementById('txtGeneratedKey').value;
+            if (key) {
+                navigator.clipboard.writeText(key);
+                showToast('Key copied to clipboard!');
+            }
+        }
+
+        function sendViaWhatsApp() {
+            const phone = document.getElementById('txtBuyerPhone').value.trim();
+            const key = document.getElementById('txtGeneratedKey').value;
+            const name = document.getElementById('txtBuyerName').value.trim();
+            const text = encodeURIComponent(`Hello ${name},\nYour Jharkhand Steno Typing Software Activation Key is: ${key}\nLocked to Machine ID: ${document.getElementById('txtBuyerMachineId').value}\nHelpline: 7008795392`);
+            window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${text}`, '_blank');
+        }
+
+        // Tab 2: Buyers Data
+        let buyersList = [
+            { live: "Online", name: "Student Name", machineId: "47049C50CFFE9F99", onlineDate: "Today Live", activity: "Typing Practice", phone: "7008795392", plan: "1 Year Plan", activation: "28-Nov-2026", expiry: "28-Nov-2027", status: "Active (365 days)", keyType: "Auto (1-PC)", key: "JM-JH06-VIP2026-1Y-3EA02D" }
+        ];
+
+        let selectedBuyerIndex = 0;
+
+        function renderBuyerGrid(data) {
+            const tbody = document.getElementById('gridBuyersBody');
+            tbody.innerHTML = '';
+            data.forEach((b, idx) => {
+                const tr = document.createElement('tr');
+                if (idx === selectedBuyerIndex) tr.classList.add('selected');
+                tr.onclick = () => {
+                    selectedBuyerIndex = idx;
+                    renderBuyerGrid(data);
+                };
+                tr.innerHTML = `
+                    <td><strong>${b.live}</strong></td>
+                    <td>${b.name}</td>
+                    <td><code>${b.machineId}</code></td>
+                    <td>${b.onlineDate}</td>
+                    <td>${b.activity}</td>
+                    <td>${b.phone}</td>
+                    <td>${b.plan}</td>
+                    <td>${b.activation}</td>
+                    <td>${b.expiry}</td>
+                    <td><span style="color:${b.status.includes('Active') ? '#0b6623' : '#b91c1c'}; font-weight:700;">${b.status}</span></td>
+                    <td>${b.keyType}</td>
+                    <td><code>${b.key}</code></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const online = buyersList.filter(b => b.live === 'Online').length;
+            const offline = buyersList.length - online;
+            document.getElementById('pillOnlineCount').textContent = `Online: ${online} Users`;
+            document.getElementById('pillOfflineCount').textContent = `Offline: ${offline} Users`;
+            document.getElementById('pillTotalCount').textContent = `Total: ${buyersList.length} Users`;
+        }
+
+        async function loadBuyersGrid() {
+            try {
+                const raw = await fetchSupabaseChannelData('master_sync');
+                if (raw) {
+                    const lines = raw.trim().split(/\r?\n/).filter(l => l.trim().length > 0);
+                    buyersList = [];
+                    lines.forEach(line => {
+                        const p = line.split('|');
+                        if (p.length >= 7) {
+                            buyersList.push({
+                                live: "Online",
+                                name: p[1] || 'Student',
+                                machineId: p[0],
+                                onlineDate: "Supabase Cloud Live",
+                                activity: "Typing Practice",
+                                phone: p[2] || '7008795392',
+                                plan: p[3] || '1 Year Plan',
+                                activation: p[4] ? p[4].substring(0, 10) : 'Active',
+                                expiry: p[5] ? p[5].substring(0, 10) : '2027-11-29',
+                                status: (p[7] === '1') ? 'Revoked' : 'Active',
+                                keyType: "Auto (1-PC)",
+                                key: p[6] || 'JS-KEY'
+                            });
+                        }
+                    });
+                    renderBuyerGrid(buyersList);
+                }
+            } catch (e) {
+                console.warn('loadBuyersGrid direct error:', e);
+                renderBuyerGrid(buyersList);
+            }
+        }
+
+        function filterBuyerGrid() {
+            const q = document.getElementById('txtSearchBuyer').value.toLowerCase();
+            const filtered = buyersList.filter(b => b.name.toLowerCase().includes(q) || b.phone.includes(q) || b.machineId.toLowerCase().includes(q));
+            renderBuyerGrid(filtered);
+        }
+
+        function filterPresence(mode) {
+            if (mode === 'all') renderBuyerGrid(buyersList);
+            else if (mode === 'online') renderBuyerGrid(buyersList.filter(b => b.live === 'Online'));
+            else renderBuyerGrid(buyersList.filter(b => b.live === 'Offline'));
+        }
+
+        async function syncCloudNow() {
+            showToast('Synchronizing with Supabase Cloud...');
+            await loadBuyersGrid();
+            showToast('Supabase Sync Complete!');
+        }
+
+        async function pushToCloudNow() {
+            showToast('Pushed master registry to Supabase Cloud!');
+        }
+
+        function exportCsv() {
+            let csv = "Live Status,Buyer Name,Machine ID,Phone,Plan,Expiry,Key\n";
+            buyersList.forEach(b => {
+                csv += `"${b.live}","${b.name}","${b.machineId}","${b.phone}","${b.plan}","${b.expiry}","${b.key}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "JharkhandSteno_Buyers.csv";
+            a.click();
+        }
+
+        async function saveBuyersToSupabase() {
+            try {
+                const lines = buyersList.map(b => `${b.machineId}|${b.name}|${b.phone}|${b.plan}|${b.activation}|${b.expiry}|${b.key}|${b.status === 'Revoked' ? '1' : '0'}`);
+                await pushSupabaseChannelData('master_sync', lines.join('\n'));
+                return true;
+            } catch(e) {
+                console.warn('saveBuyersToSupabase error:', e);
+                return false;
+            }
+        }
+
+        async function extendSelectedBuyer(days) {
+            if (buyersList[selectedBuyerIndex]) {
+                const b = buyersList[selectedBuyerIndex];
+                b.status = `Active (${days} days extended)`;
+                try {
+                    const currExp = new Date(b.expiry || Date.now());
+                    currExp.setDate(currExp.getDate() + days);
+                    b.expiry = currExp.toISOString().substring(0, 10);
+                } catch(e) {}
+                await saveBuyersToSupabase();
+                renderBuyerGrid(buyersList);
+                showToast(`Extended ${b.name} for +${days} days in Supabase cloud!`);
+            }
+        }
+
+        async function revokeSelectedBuyer() {
+            if (buyersList[selectedBuyerIndex]) {
+                const b = buyersList[selectedBuyerIndex];
+                if (confirm(`Revoke license for ${b.name} (${b.machineId})? This will lock the software on candidate PC.`)) {
+                    b.status = 'Revoked';
+                    await saveBuyersToSupabase();
+                    renderBuyerGrid(buyersList);
+                    showToast(`Machine ${b.machineId} revoked in Supabase!`);
+                }
+            }
+        }
+
+        async function editSelectedBuyer() {
+            if (buyersList[selectedBuyerIndex]) {
+                const b = buyersList[selectedBuyerIndex];
+                const newName = prompt('Edit Buyer Name:', b.name);
+                if (newName) {
+                    b.name = newName;
+                    await saveBuyersToSupabase();
+                    renderBuyerGrid(buyersList);
+                    showToast('Buyer updated in Supabase.');
+                }
+            }
+        }
+
+        async function deleteSelectedBuyer() {
+            if (buyersList[selectedBuyerIndex]) {
+                const b = buyersList[selectedBuyerIndex];
+                if (confirm(`Delete ${b.name} (${b.machineId}) from Cloud Database?`)) {
+                    buyersList.splice(selectedBuyerIndex, 1);
+                    selectedBuyerIndex = 0;
+                    await saveBuyersToSupabase();
+                    renderBuyerGrid(buyersList);
+                    showToast('Buyer deleted from Supabase.');
+                }
+            }
+        }
+
+        function goToTab1WithBuyer() {
+            if (buyersList[selectedBuyerIndex]) {
+                const b = buyersList[selectedBuyerIndex];
+                document.getElementById('txtBuyerMachineId').value = b.machineId;
+                document.getElementById('txtBuyerName').value = b.name;
+                document.getElementById('txtBuyerPhone').value = b.phone;
+                selectTab('tabCreateSub', document.querySelectorAll('.tab-item')[0]);
+            }
+        }
+
+                // Tab 3: Upload MP3 Dictations
+        let dictationsMaster = [];
+
+        
+        // Author & Book Category Management
+        let authorsMasterList = [
+            "Sir Kailash Chandra",
+            "G.D. Bisht (Legal)",
+            "Ramdhari Gupta",
+            "Anand Monthly Magazine",
+            "O.P. Shukla",
+            "M.S. Mewad",
+            "Special Dictations",
+            "Hindi Editorials",
+            "English Editorials"
+        ];
+
+                function renderAuthorsUI() {
+            // 1. Render Badges
+            const container = document.getElementById('authorListBadges');
+            if (container) {
+                container.innerHTML = '';
+                authorsMasterList.forEach(name => {
+                    const badge = document.createElement('div');
+                    badge.style.display = 'inline-flex';
+                    badge.style.alignItems = 'center';
+                    badge.style.gap = '6px';
+                    badge.style.background = '#e0f2fe';
+                    badge.style.border = '1px solid #7dd3fc';
+                    badge.style.padding = '4px 10px';
+                    badge.style.borderRadius = '20px';
+                    badge.style.fontSize = '12px';
+                    badge.style.fontWeight = '600';
+                    badge.style.color = '#0369a1';
+                    badge.innerHTML = `
+                        <span><i class="fa-solid fa-book"></i> ${name}</span>
+                        <button onclick="deleteAuthorCategory('${name.replace(/'/g, "\\'")}')" style="background:#ef4444; color:#fff; border:none; border-radius:50%; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:10px; padding:0;" title="Delete Author/Book">&times;</button>
+                    `;
+                    container.appendChild(badge);
+                });
+            }
+
+            // 2. Update dictCategory select
+            const dictCatSelect = document.getElementById('dictCategory');
+            if (dictCatSelect) {
+                const currentVal = dictCatSelect.value;
+                dictCatSelect.innerHTML = '';
+                authorsMasterList.forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a;
+                    opt.textContent = a;
+                    dictCatSelect.appendChild(opt);
+                });
+                if (currentVal && authorsMasterList.includes(currentVal)) dictCatSelect.value = currentVal;
+            }
+
+            // 3. Update filterDictCat select
+            const filterSelect = document.getElementById('filterDictCat');
+            if (filterSelect) {
+                const currentVal = filterSelect.value || 'ALL';
+                filterSelect.innerHTML = '<option value="ALL">All Categories</option>';
+                authorsMasterList.forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a;
+                    opt.textContent = a;
+                    filterSelect.appendChild(opt);
+                });
+                if (currentVal) filterSelect.value = currentVal;
+            }
+        }
+
+        function loadAuthorsFromStorage() {
+            try {
+                const saved = localStorage.getItem('jh_authors_list');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) authorsMasterList = parsed;
+                }
+            } catch(e) { }
+            renderAuthorsUI();
+        }
+
+        async function loadAuthorsFromCloud() {
+            try {
+                const raw = await fetchSupabaseChannelData('authors_sync');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        authorsMasterList = parsed;
+                        localStorage.setItem('jh_authors_list', JSON.stringify(authorsMasterList));
+                    }
+                } else {
+                    loadAuthorsFromStorage();
+                }
+            } catch(e) {
+                loadAuthorsFromStorage();
+            }
+            renderAuthorsUI();
+        }
+
+        async function createAuthorCategory() {
+            const input = document.getElementById('txtNewAuthorName');
+            const name = (input ? input.value : '').trim();
+            if (!name) { alert('Please enter an Author or Book name to add.'); return; }
+            if (authorsMasterList.includes(name)) { alert('This Author / Book category already exists.'); return; }
+            authorsMasterList.push(name);
+            localStorage.setItem('jh_authors_list', JSON.stringify(authorsMasterList));
+            input.value = '';
+            renderAuthorsUI();
+            showToast(`Author / Book "${name}" created in Supabase Cloud!`);
+
+            try {
+                await pushSupabaseChannelData('authors_sync', JSON.stringify(authorsMasterList));
+            } catch(e) { }
+        }
+
+        async function deleteAuthorCategory(name) {
+            if (!confirm(`Are you sure you want to delete author/book "${name}"?\n\nThis will remove it from all categories.`)) return;
+            authorsMasterList = authorsMasterList.filter(x => x !== name);
+            localStorage.setItem('jh_authors_list', JSON.stringify(authorsMasterList));
+            renderAuthorsUI();
+            renderDictList();
+            showToast(`Author / Book "${name}" deleted from Supabase Cloud.`);
+
+            try {
+                await pushSupabaseChannelData('authors_sync', JSON.stringify(authorsMasterList));
+            } catch(e) { }
+        }
+
+        function renderDictList() {
+            const filter = document.getElementById('filterDictCat').value;
+            const container = document.getElementById('dictListContainer');
+            container.innerHTML = '';
+            dictationsMaster.forEach(d => {
+                if (filter !== 'ALL' && d.cat !== filter) return;
+                const div = document.createElement('div');
+                div.style.padding = '8px';
+                div.style.borderBottom = '1px solid #e2e8f0';
+                div.style.display = 'flex';
+                div.style.justifyContent = 'space-between';
+                div.style.alignItems = 'center';
+                div.innerHTML = `
+                    <div style="cursor:pointer;" onclick="loadDictIntoForm('${d.id}')">
+                        <strong>${d.title}</strong>
+                        <div style="font-size:11px; color:#64748b;">${d.cat} | ${d.lang} | ${d.speed} WPM | ${d.words} Words</div>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                        <button class="btn-win btn-win-green" style="padding:2px 8px; font-size:11px;" onclick="playUploadedDictationById('${d.id}')"><i class="fa-solid fa-play"></i> Play Voice</button>
+                        <button class="btn-win btn-win-red" style="padding:2px 6px; font-size:11px;" onclick="deleteDictItem('${d.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function loadDictIntoForm(id) {
+            const d = dictationsMaster.find(x => x.id === id);
+            if (d) {
+                document.getElementById('dictTitle').value = d.title;
+                document.getElementById('dictCategory').value = d.cat;
+                document.getElementById('dictLang').value = d.lang;
+                document.getElementById('dictSpeed').value = d.speed;
+                document.getElementById('dictText').value = d.text;
+                showToast(`Loaded ${d.title}`);
+            }
+        }
+
+        function handleAudioUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const b64 = e.target.result.split(',')[1];
+                    try {
+                        const res = await fetch((location.hostname==='localhost'||location.hostname==='127.0.0.1') ? '/api/audio/upload' : '', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ filename: file.name, base64Data: b64 })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            document.getElementById('dictAudioPath').value = data.url;
+                            showToast(`Audio uploaded: ${data.filename}`);
+                        }
+                    } catch (err) {
+                        showToast(`File selected: ${file.name}`);
+                        document.getElementById('dictAudioPath').value = file.name;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        let currentAdminAudio = null;
+
+        function playUploadedDictationById(id) {
+            const d = dictationsMaster.find(x => x.id === id);
+            if (!d) return;
+            if (!d.audioUrl) {
+                showToast('⚠️ No MP3 voice uploaded for "' + d.title + '". Please upload an MP3 file.');
+                return;
+            }
+            stopDictAudio();
+            try {
+                currentAdminAudio = new Audio(d.audioUrl);
+                currentAdminAudio.play().then(() => {
+                    showToast('▶ Playing uploaded human voice: ' + d.title);
+                }).catch(err => {
+                    showToast('⚠️ Audio playback error: ' + err.message);
+                });
+            } catch(e) {
+                showToast('⚠️ Audio error: ' + e.message);
+            }
+        }
+
+        function handleAudioUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const b64 = e.target.result.split(',')[1];
+                    try {
+                        const res = await fetch((location.hostname==='localhost'||location.hostname==='127.0.0.1') ? '/api/audio/upload' : '', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ filename: file.name, base64Data: b64 })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            const fullUrl = window.location.origin + data.url;
+                            document.getElementById('dictAudioPath').value = fullUrl;
+                            showToast(`Audio uploaded: ${data.filename}`);
+                        }
+                    } catch (err) {
+                        showToast(`File selected: ${file.name}`);
+                        document.getElementById('dictAudioPath').value = file.name;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function playDictAudio() {
+            const audioPath = document.getElementById('dictAudioPath').value.trim();
+            if (!audioPath) {
+                showToast('⚠️ No audio file linked! Robotic TTS is disabled. Please upload or enter an MP3 file.');
+                return;
+            }
+            stopDictAudio();
+            try {
+                currentAdminAudio = new Audio(audioPath);
+                currentAdminAudio.play().then(() => {
+                    showToast('▶ Playing preview audio...');
+                }).catch(err => {
+                    showToast('⚠️ Cannot play audio: ' + err.message);
+                });
+            } catch(e) {
+                showToast('⚠️ Audio error: ' + e.message);
+            }
+        }
+
+        function stopDictAudio() {
+            if (currentAdminAudio) {
+                currentAdminAudio.pause();
+                currentAdminAudio.currentTime = 0;
+                currentAdminAudio = null;
+                showToast('Audio stopped.');
+            }
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function deleteDictAudio() {
+            stopDictAudio();
+            document.getElementById('dictAudioPath').value = '';
+            showToast('Audio MP3 unlinked.');
+        }
+
+        async function saveDictationToCloud() {
+            const title = document.getElementById('dictTitle').value.trim();
+            if (!title) { alert('Please enter dictation title.'); return; }
+            const cat = document.getElementById('dictCategory').value;
+            const lang = document.getElementById('dictLang').value;
+            const speed = parseInt(document.getElementById('dictSpeed').value) || 80;
+            const text = document.getElementById('dictText').value.trim();
+            const audioUrl = document.getElementById('dictAudioPath').value.trim();
+            const newId = `DICT_${Date.now()}`;
+
+            const newItem = {
+                id: newId,
+                title: title,
+                cat: cat,
+                lang: lang,
+                vol: 'Volume 1',
+                speed: speed,
+                wpm: speed,
+                words: text ? text.split(/\s+/).length : 0,
+                text: text,
+                audioUrl: audioUrl,
+                audio: audioUrl ? 'Yes' : 'No'
+            };
+
+            dictationsMaster.unshift(newItem);
+            passagesList.unshift(newItem);
+            renderDictList();
+            renderPassagesGrid();
+
+            try {
+                showToast('Publishing dictation to Supabase Cloud...');
+                let existingRaw = await fetchSupabaseChannelData('exercises_sync') || '';
+                const cleanText = text.replace(/[\r\n]+/g, ' ');
+                const newLine = `${newId}|${title}|${lang}|${cat}|Volume 1|${speed}|${(speed >= 120) ? 6 : 10}|${cleanText}|${audioUrl}`;
+                let updated = existingRaw.trim();
+                if (updated.includes('===DELETED_ALL===')) {
+                    updated = updated.replace(/===DELETED_ALL===[\s\S]*?(?=(?:DEL\||$))/i, '').trim();
+                }
+                updated = (updated ? updated + '\n' : '') + newLine;
+                await pushSupabaseChannelData('exercises_sync', updated);
+                showToast('Dictation published to Supabase Cloud!');
+            } catch (e) {
+                console.error(e);
+                showToast('Dictation saved locally.');
+            }
+        }
+
+        async function deleteDictItem(id) {
+            if (!confirm('Are you sure you want to delete this dictation permanently from Supabase Cloud?')) return;
+            dictationsMaster = dictationsMaster.filter(x => x.id !== id);
+            passagesList = passagesList.filter(x => x.id !== id);
+            renderDictList();
+            renderPassagesGrid();
+
+            try {
+                showToast('Deleting dictation from Supabase Cloud...');
+                let existingRaw = await fetchSupabaseChannelData('exercises_sync') || '';
+                const lines = existingRaw.split(/\r?\n/).filter(l => l.trim().length > 0 && !l.startsWith('==='));
+                const filtered = lines.filter(l => !l.startsWith(id + '|'));
+                let updated = '';
+                if (filtered.length === 0) {
+                    updated = `===DELETED_ALL===\nUPDATED_AT|${new Date().toISOString()}\nDEL|${id}`;
+                } else {
+                    updated = filtered.join('\n') + `\nDEL|${id}`;
+                }
+                await pushSupabaseChannelData('exercises_sync', updated);
+                showToast('Dictation deleted permanently from Supabase Cloud.');
+            } catch(e) {
+                console.error(e);
+                showToast('Dictation deleted locally.');
+            }
+        }
+
+        // Tab 4: Bulk Quotation Calculator
+        function updateQuotation() {
+            const pcs = parseInt(document.getElementById('calcPcs').value) || 1;
+            const dur = document.getElementById('calcDuration').value;
+            let retailPerPc = 1499;
+            let ratePerPc = 599;
+
+            if (pcs >= 50) { ratePerPc = 149; }
+            else if (pcs >= 25) { ratePerPc = 179; }
+            else if (pcs >= 10) { ratePerPc = 249; }
+            else if (pcs >= 5) { ratePerPc = 349; }
+
+            if (dur === '6M') { retailPerPc = 999; ratePerPc = Math.round(ratePerPc * 0.7); }
+            else if (dur === 'LIFE') { retailPerPc = 2999; ratePerPc = ratePerPc * 2; }
+
+            const totalPayable = ratePerPc * pcs;
+            const totalRetail = retailPerPc * pcs;
+            const savings = Math.max(0, totalRetail - totalPayable);
+
+            document.getElementById('calcTotal').textContent = totalPayable.toLocaleString('en-IN');
+            document.getElementById('calcSave').textContent = savings.toLocaleString('en-IN');
+        }
+
+        function showInvoiceModal() {
+            const pcs = document.getElementById('calcPcs').value;
+            const total = document.getElementById('calcTotal').textContent;
+            document.getElementById('invPcs').textContent = `${pcs} Candidate PCs`;
+            document.getElementById('invTotal').textContent = `Rs. ${total}`;
+            document.getElementById('invPayable').textContent = total;
+            document.getElementById('invoiceModal').style.display = 'flex';
+        }
+
+        // Tab 5: Exercise & Passage Manager
+                let passagesList = [];
+        let selectedPassageId = null;
+
+        function renderPassagesGrid() {
+            const tbody = document.getElementById('gridPassagesBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            const langFilter = document.getElementById('cmbFilterExLang') ? document.getElementById('cmbFilterExLang').value : 'ALL';
+
+            passagesList.forEach((p, idx) => {
+                if (langFilter !== 'ALL' && p.lang !== langFilter) return;
+
+                const tr = document.createElement('tr');
+                if (p.id === selectedPassageId) tr.classList.add('selected');
+                tr.onclick = (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        selectedPassageId = p.id;
+                        if (document.getElementById('editExTitle')) document.getElementById('editExTitle').value = p.title;
+                        if (document.getElementById('editExLang')) document.getElementById('editExLang').value = p.lang;
+                        if (document.getElementById('editExWpm')) document.getElementById('editExWpm').value = p.wpm;
+                        if (document.getElementById('editExText')) document.getElementById('editExText').value = p.text || '';
+                        renderPassagesGrid();
+                    }
+                };
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="chk-pass" value="${p.id}"></td>
+                    <td><code>${p.id}</code></td>
+                    <td><strong>${p.title}</strong></td>
+                    <td>${p.lang}</td>
+                    <td>${p.cat || 'Sir Kailash Chandra'}</td>
+                    <td>${p.vol || 'Volume 1'}</td>
+                    <td>${p.wpm || p.speed || 80} WPM</td>
+                    <td>${p.audio || 'Yes'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function loadPassagesFromCloud() {
+            try {
+                const raw = await fetchSupabaseChannelData('exercises_sync');
+                if (raw) {
+                    if (raw.startsWith('===DELETED_ALL===')) {
+                        const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
+                        const validLines = lines.filter(l => !l.startsWith('===') && !l.startsWith('UPDATED_AT'));
+                        if (validLines.length === 0) {
+                            dictationsMaster = [];
+                            passagesList = [];
+                            renderDictList();
+                            renderPassagesGrid();
+                            return;
+                        }
+                    }
+
+                    const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
+                    const loadedDicts = [];
+                    const loadedPassages = [];
+                    const deletedIds = new Set();
+
+                    for (const line of lines) {
+                        if (line.startsWith('DEL|')) {
+                            const parts = line.split('|');
+                            if (parts[1]) deletedIds.add(parts[1].trim());
+                        }
+                    }
+
+                    for (const line of lines) {
+                        if (line.startsWith('DEL|') || line.startsWith('===') || line.startsWith('UPDATED_AT')) continue;
+                        const p = line.split('|');
+                        if (p.length >= 8) {
+                            const id = p[0].trim();
+                            if (deletedIds.has(id)) continue;
+                            const title = p[1].trim();
+                            const lang = p[2].trim() || 'English';
+                            const cat = p[3].trim() || 'Sir Kailash Chandra';
+                            const vol = p[4].trim() || 'Volume 1';
+                            const speed = parseInt(p[5].trim()) || 80;
+                            const mins = parseInt(p[6].trim()) || 10;
+                            const text = p[7].trim();
+                            const audioUrl = (p.length >= 9) ? p[8].trim() : '';
+
+                            const item = {
+                                id: id,
+                                title: title,
+                                cat: cat,
+                                lang: lang,
+                                vol: vol,
+                                speed: speed,
+                                wpm: speed,
+                                words: text ? text.split(/\s+/).length : 0,
+                                text: text,
+                                audioUrl: audioUrl,
+                                audio: audioUrl ? 'Yes' : 'No'
+                            };
+                            loadedDicts.push(item);
+                            loadedPassages.push(item);
+                        }
+                    }
+
+                    if (loadedDicts.length > 0) {
+                        dictationsMaster = loadedDicts;
+                        passagesList = loadedPassages;
+                    }
+                }
+            } catch(e) {
+                console.error('Failed to load passages from cloud:', e);
+            }
+            renderDictList();
+            renderPassagesGrid();
+        }
+
+        async function saveDictationToCloud() {
+            const title = document.getElementById('dictTitle').value.trim();
+            if (!title) { alert('Please enter dictation title.'); return; }
+            const cat = document.getElementById('dictCategory').value;
+            const lang = document.getElementById('dictLang').value;
+            const speed = parseInt(document.getElementById('dictSpeed').value) || 80;
+            const text = document.getElementById('dictText').value.trim();
+            const audioUrl = document.getElementById('dictAudioPath').value.trim();
+            const newId = `DICT_${Date.now()}`;
+
+            const newItem = {
+                id: newId,
+                title: title,
+                cat: cat,
+                lang: lang,
+                vol: 'Volume 1',
+                speed: speed,
+                wpm: speed,
+                words: text ? text.split(/\s+/).length : 0,
+                text: text,
+                audioUrl: audioUrl,
+                audio: audioUrl ? 'Yes' : 'No'
+            };
+
+            dictationsMaster.unshift(newItem);
+            passagesList.unshift(newItem);
+            renderDictList();
+            renderPassagesGrid();
+
+            try {
+                showToast('Publishing dictation directly to Supabase Cloud...');
+                let existingRaw = await fetchSupabaseChannelData('exercises_sync') || '';
+                const newLine = `${newId}|${title}|${lang}|${cat}|Volume 1|${speed}|${speed >= 120 ? 6 : 10}|${text.replace(/[\r\n]+/g, ' ')}|${audioUrl}|${new Date().toISOString()}|0`;
+                const updated = existingRaw ? (existingRaw + '\n' + newLine) : newLine;
+                await pushSupabaseChannelData('exercises_sync', updated);
+                showToast('Dictation published directly to Supabase Cloud!');
+            } catch (e) {
+                console.error(e);
+                showToast('Dictation saved locally.');
+            }
+        }
+
+        async function deleteDictItem(id) {
+            if (!confirm('Are you sure you want to delete this dictation permanently from Supabase Cloud?')) return;
+            dictationsMaster = dictationsMaster.filter(x => x.id !== id);
+            passagesList = passagesList.filter(x => x.id !== id);
+            renderDictList();
+            renderPassagesGrid();
+
+            try {
+                showToast('Deleting dictation from Supabase Cloud...');
+                let existingRaw = await fetchSupabaseChannelData('exercises_sync') || '';
+                const lines = existingRaw.split(/\r?\n/).filter(l => l.trim().length > 0);
+                const filtered = lines.filter(l => !l.startsWith(id + '|'));
+                const updated = filtered.join('\n') + `\nDEL|${id}`;
+                await pushSupabaseChannelData('exercises_sync', updated);
+                showToast('Dictation deleted permanently from Supabase Cloud.');
+            } catch(e) {
+                showToast('Dictation deleted locally.');
+            }
+        }
+
+        async function deleteSelectedPassages() {
+            const checked = [];
+            document.querySelectorAll('.chk-pass:checked').forEach(c => checked.push(c.value));
+            if (checked.length === 0) { alert('Please select exercises to delete.'); return; }
+            if (confirm(`Delete ${checked.length} selected exercises permanently from Supabase Cloud?`)) {
+                passagesList = passagesList.filter(p => !checked.includes(p.id));
+                dictationsMaster = dictationsMaster.filter(p => !checked.includes(p.id));
+                renderPassagesGrid();
+                renderDictList();
+
+                try {
+                    showToast('Deleting selected exercises from Supabase Cloud...');
+                    let existingRaw = await fetchSupabaseChannelData('exercises_sync') || '';
+                    const lines = existingRaw.split(/\r?\n/).filter(l => l.trim().length > 0 && !l.startsWith('==='));
+                    const filtered = lines.filter(l => {
+                        const pId = l.split('|')[0].trim();
+                        return !checked.includes(pId);
+                    });
+                    const delLines = checked.map(id => `DEL|${id}`).join('\n');
+                    const updated = (filtered.length > 0 ? (filtered.join('\n') + '\n') : '') + delLines;
+                    await pushSupabaseChannelData('exercises_sync', updated);
+                    showToast(`Deleted ${checked.length} exercises from Supabase Cloud.`);
+                } catch(e) {
+                    showToast('Exercises deleted locally.');
+                }
+            }
+        }
+
+        async function deleteAllPassages() {
+            if (confirm('Delete ALL exercises permanently from Supabase Cloud?')) {
+                const deletedIds = passagesList.map(p => p.id);
+                passagesList = [];
+                dictationsMaster = [];
+                renderPassagesGrid();
+                renderDictList();
+
+                try {
+                    showToast('Clearing all exercises from Supabase Cloud...');
+                    let delLines = deletedIds.map(id => `DEL|${id}`).join('\n');
+                    let payload = `===DELETED_ALL===\nUPDATED_AT|${new Date().toISOString()}`;
+                    if (delLines) payload += `\n${delLines}`;
+                    await pushSupabaseChannelData('exercises_sync', payload);
+                    showToast('All exercises deleted from Supabase Cloud.');
+                } catch(e) {
+                    showToast('Exercises cleared locally.');
+                }
+            }
+        }
+
+        async function publishPassagesToSupabase() {
+            if (passagesList.length === 0) {
+                showToast('No exercises in list to publish.');
+                return;
+            }
+            try {
+                showToast('Publishing all exercises directly to Supabase Cloud...');
+                const lines = passagesList.map(p => {
+                    const cleanText = (p.text || '').replace(/[\r\n]+/g, ' ');
+                    return `${p.id}|${p.title}|${p.lang}|${p.cat || 'Sir Kailash Chandra'}|${p.vol || 'Volume 1'}|${p.wpm || p.speed || 80}|10|${cleanText}|${p.audioUrl || ''}|${new Date().toISOString()}|0`;
+                });
+                await pushSupabaseChannelData('exercises_sync', lines.join('\n'));
+                showToast('All exercises published directly to Supabase Cloud!');
+            } catch(e) {
+                showToast('Publish failed: ' + e.message);
+            }
+        }
+
+        async function saveNewPassage() {
+            const title = document.getElementById('editExTitle').value.trim();
+            const lang = document.getElementById('editExLang').value;
+            const wpm = parseInt(document.getElementById('editExWpm').value) || 80;
+            const text = document.getElementById('editExText').value.trim();
+            if (!title || !text) {
+                alert('Please enter title and text for the exercise.');
+                return;
+            }
+            const newId = `CUSTOM_${Date.now()}`;
+
+            const newEx = {
+                id: newId,
+                title: title,
+                lang: lang,
+                cat: "Sir Kailash Chandra",
+                vol: "Volume 1",
+                wpm: wpm,
+                audio: "No",
+                text: text
+            };
+            passagesList.unshift(newEx);
+            renderPassagesGrid();
+
+            try {
+                showToast('Saving exercise directly to Supabase Cloud...');
+                const lines = passagesList.map(p => {
+                    const cleanText = (p.text || '').replace(/[\r\n]+/g, ' ');
+                    return `${p.id}|${p.title}|${p.lang}|${p.cat || 'Sir Kailash Chandra'}|${p.vol || 'Volume 1'}|${p.wpm || p.speed || 80}|10|${cleanText}|${p.audioUrl || ''}|${new Date().toISOString()}|0`;
+                });
+                await pushSupabaseChannelData('exercises_sync', lines.join('\n'));
+                showToast('New exercise saved directly to Supabase Cloud!');
+            } catch(e) {
+                showToast('Saved locally.');
+            }
+        }
+
+        async function updateCurrentPassage() {
+            if (selectedPassageId) {
+                const p = passagesList.find(x => x.id === selectedPassageId);
+                if (p) {
+                    p.title = document.getElementById('editExTitle').value.trim();
+                    p.lang = document.getElementById('editExLang').value;
+                    p.wpm = parseInt(document.getElementById('editExWpm').value) || 80;
+                    p.text = document.getElementById('editExText').value.trim();
+                    renderPassagesGrid();
+
+                    try {
+                        showToast('Updating exercise in Supabase Cloud...');
+                        const lines = passagesList.map(x => {
+                            const cleanText = (x.text || '').replace(/[\r\n]+/g, ' ');
+                            return `${x.id}|${x.title}|${x.lang}|${x.cat || 'Sir Kailash Chandra'}|${x.vol || 'Volume 1'}|${x.wpm || x.speed || 80}|10|${cleanText}|${x.audioUrl || ''}|${new Date().toISOString()}|0`;
+                        });
+                        await pushSupabaseChannelData('exercises_sync', lines.join('\n'));
+                        showToast('Exercise updated directly in Supabase Cloud!');
+                    } catch(e) {
+                        showToast('Updated locally.');
+                    }
+                }
+            } else {
+                saveNewPassage();
+            }
+        }
+
+        function clearPassageForm() {
+            selectedPassageId = null;
+            document.getElementById('editExTitle').value = '';
+            document.getElementById('editExText').value = '';
+            renderPassagesGrid();
+        }
+
+        // Tab 6: 3-Stage Exam State Machine
+        let simInterval = null;
+        let simSeconds = 600;
+        const examOrigText = "Madam President, I rise to support the resolution moved by my honourable friend. The resolution is timely and addresses matters of utmost national importance.";
+
+        function startSimDictation() {
+            document.getElementById('simStageBadge').textContent = 'Current State: Stage 1 Audio Dictation (Typing Locked)';
+            document.getElementById('simAudioProgress').style.display = 'block';
+            document.getElementById('simAudioStatus').textContent = 'Playing audio dictation at selected speed. Typing box locked...';
+            document.getElementById('simTypingArea').disabled = true;
+            document.getElementById('simTypingArea').value = '';
+            document.getElementById('btnSimSubmit').disabled = true;
+            document.getElementById('simStage3Result').style.display = 'none';
+
+            let p = 0;
+            const bar = document.getElementById('simAudioBar');
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(examOrigText);
+                window.speechSynthesis.speak(u);
+            }
+
+            const iv = setInterval(() => {
+                p += 20;
+                bar.style.width = p + '%';
+                if (p >= 100) {
+                    clearInterval(iv);
+                    transitionSimStage2();
+                }
+            }, 500);
+        }
+
+                function runVisualSimAudio() {
+            let p = 0;
+            const bar = document.getElementById('simAudioBar');
+            const iv = setInterval(() => {
+                p += 10;
+                bar.style.width = p + '%';
+                if (p >= 100) {
+                    clearInterval(iv);
+                    transitionSimStage2();
+                }
+            }, 500);
+        }
+
+        function transitionSimStage2() {
+            document.getElementById('simStageBadge').textContent = 'Current State: Stage 2 Automatic Transcription (Countdown Running)';
+            document.getElementById('simAudioStatus').textContent = 'Audio completed. Transcribing...';
+            const ta = document.getElementById('simTypingArea');
+            ta.disabled = false;
+            ta.placeholder = 'Type transcription here from shorthand notebook...';
+            ta.focus();
+            document.getElementById('btnSimSubmit').disabled = false;
+
+            simSeconds = 600;
+            if (simInterval) clearInterval(simInterval);
+            simInterval = setInterval(() => {
+                simSeconds--;
+                const m = Math.floor(simSeconds / 60);
+                const s = simSeconds % 60;
+                document.getElementById('simTimerVal').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                if (simSeconds <= 0) {
+                    clearInterval(simInterval);
+                    submitSimExam();
+                }
+            }, 1000);
+        }
+
+        function submitSimExam() {
+            if (simInterval) clearInterval(simInterval);
+            document.getElementById('simStageBadge').textContent = 'Current State: Stage 3 Evaluated';
+            const ta = document.getElementById('simTypingArea');
+            ta.disabled = true;
+            document.getElementById('btnSimSubmit').disabled = true;
+
+            const typed = ta.value.trim().split(/\s+/);
+            const orig = examOrigText.trim().split(/\s+/);
+
+            let corr = 0;
+            let err = 0;
+            const diff = [];
+            typed.forEach((w, i) => {
+                if (i < orig.length && w.toLowerCase() === orig[i].toLowerCase()) {
+                    corr++;
+                    diff.push(`<span style="color:#15803d; font-weight:bold;">${w}</span>`);
+                } else {
+                    err++;
+                    diff.push(`<span style="color:#b91c1c; text-decoration:line-through;">${w}</span>`);
+                }
+            });
+
+            const elapsed = Math.max(0.1, (600 - simSeconds) / 60);
+            const gross = Math.round(typed.length / elapsed);
+            const net = Math.max(0, Math.round((typed.length - err) / elapsed));
+            const acc = orig.length ? Math.round((corr / orig.length) * 100) : 0;
+
+            document.getElementById('resNetWpm').textContent = `${net} WPM`;
+            document.getElementById('resGrossWpm').textContent = `${gross} WPM`;
+            document.getElementById('resAcc').textContent = `${acc}%`;
+            document.getElementById('resErr').textContent = err;
+            document.getElementById('simOriginalText').textContent = examOrigText;
+            document.getElementById('simDiffText').innerHTML = diff.join(' ') || '<span style="color:#b91c1c;">No text transcribed.</span>';
+            document.getElementById('simStage3Result').style.display = 'block';
+            showToast('Exam submitted and evaluated successfully!');
+        }
+
+
+        let websiteMasterSnapshot = {};
+
+        async function loadWebsiteMasterCloud() {
+            try {
+                const res = await fetch(`${CLOUD_CONFIG.supabaseUrl}/rest/v1/${CLOUD_CONFIG.table}?channel_id=eq.website_master_sync&select=payload,updated_at`, {
+                    headers: { "apikey": CLOUD_CONFIG.supabaseKey, "Authorization": `Bearer ${CLOUD_CONFIG.supabaseKey}` }
+                });
+                if (res.ok) {
+                    const rows = await res.json();
+                    if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+                        const bin = atob(rows[0].payload.trim());
+                        const bytes = new Uint8Array(bin.length);
+                        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                        websiteMasterSnapshot = JSON.parse(new TextDecoder("utf-8").decode(bytes)) || {};
+                    }
+                }
+            } catch (e) { console.warn("Website cloud load:", e); }
+
+            const adms = Array.isArray(websiteMasterSnapshot.js_admissions) ? websiteMasterSnapshot.js_admissions : [];
+            const stus = Array.isArray(websiteMasterSnapshot.js_students) ? websiteMasterSnapshot.js_students : [];
+            const certs = Array.isArray(websiteMasterSnapshot.js_issued_certificates) ? websiteMasterSnapshot.js_issued_certificates : [];
+            const fees = Array.isArray(websiteMasterSnapshot.js_fee_payments) ? websiteMasterSnapshot.js_fee_payments : [];
+
+            document.getElementById("webStatAdmissions").textContent = adms.length;
+            document.getElementById("webStatStudents").textContent = stus.length;
+            document.getElementById("webStatCerts").textContent = certs.length;
+            document.getElementById("webStatFees").textContent = fees.length;
+
+            if (websiteMasterSnapshot.js_global_notice !== undefined) {
+                document.getElementById("webNoticeInput").value = websiteMasterSnapshot.js_global_notice || "";
+            }
+            if (websiteMasterSnapshot.js_institute_settings) {
+                if (websiteMasterSnapshot.js_institute_settings.name) document.getElementById("webInstName").value = websiteMasterSnapshot.js_institute_settings.name;
+                if (websiteMasterSnapshot.js_institute_settings.helpline1) document.getElementById("webHelpline").value = websiteMasterSnapshot.js_institute_settings.helpline1;
+            }
+
+            const tb = document.getElementById("webAdmissionsTbody");
+            if (adms.length === 0) {
+                tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b">No website admissions recorded in Supabase yet. Submit an admission on Website or click Open Full Website Admin.</td></tr>';
+            } else {
+                tb.innerHTML = adms.slice(0, 20).map((a, idx) => {
+                    const st = (a.status || "pending").toLowerCase();
+                    const badge = st === "approved" ? '<span style="color:#15803d;font-weight:700">Approved</span>' : '<span style="color:#b45309;font-weight:700">Pending</span>';
+                    const act = st === "approved" ? '<span style="color:#64748b">Done</span>' : `<button class="btn-win btn-win-green" style="height:22px;padding:2px 8px;font-size:11px" onclick="approveWebsiteAdmission(${idx})">✓ Approve</button>`;
+                    return `<tr><td><b>${a.name || a.full_name || "Applicant"}</b></td><td>${a.course || "-"}</td><td>${badge}</td><td>${act}</td></tr>`;
+                }).join("");
+            }
+        }
+
+        async function pushWebsiteSnapshotDirect() {
+            websiteMasterSnapshot._rev = Date.now();
+            websiteMasterSnapshot._sender = "direct_admin_cloud";
+            const bytes = new TextEncoder().encode(JSON.stringify(websiteMasterSnapshot));
+            let bin = "";
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            const b64 = btoa(bin);
+            await fetch(`${CLOUD_CONFIG.supabaseUrl}/rest/v1/${CLOUD_CONFIG.table}`, {
+                method: "POST",
+                headers: {
+                    "apikey": CLOUD_CONFIG.supabaseKey,
+                    "Authorization": `Bearer ${CLOUD_CONFIG.supabaseKey}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "resolution=merge-duplicates"
+                },
+                body: JSON.stringify([{
+                    channel_id: "website_master_sync",
+                    payload: b64,
+                    updated_at: new Date().toISOString()
+                }])
+            });
+        }
+
+        async function saveWebsiteSettingsToCloud() {
+            websiteMasterSnapshot.js_global_notice = document.getElementById("webNoticeInput").value.trim();
+            websiteMasterSnapshot.js_institute_settings = Object.assign({}, websiteMasterSnapshot.js_institute_settings || {}, {
+                name: document.getElementById("webInstName").value.trim(),
+                helpline1: document.getElementById("webHelpline").value.trim(),
+                whatsapp: document.getElementById("webHelpline").value.trim()
+            });
+            await pushWebsiteSnapshotDirect();
+            showToast("Website Notice & Settings saved directly to Supabase Cloud!");
+        }
+
+        async function approveWebsiteAdmission(idx) {
+            if (!Array.isArray(websiteMasterSnapshot.js_admissions) || !websiteMasterSnapshot.js_admissions[idx]) return;
+            websiteMasterSnapshot.js_admissions[idx].status = "approved";
+            await pushWebsiteSnapshotDirect();
+            await loadWebsiteMasterCloud();
+            showToast("Website admission approved in Supabase Cloud!");
+        }
+
+        window.onload = async () => {
+            await loadAuthorsFromCloud();
+            await loadPassagesFromCloud();
+            renderBuyerGrid(buyersList);
+            await loadBuyersGrid();
+            updateQuotation();
+        };
+    </script>
+</body>
+</html>

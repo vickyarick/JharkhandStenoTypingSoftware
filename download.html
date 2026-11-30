@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Jharkhand Steno & Typing Software — Official Buyer Setup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .header-top {
+            background: linear-gradient(135deg, #005555, #003333);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #14b8a6;
+        }
+
+        .header-top h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header-top p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .badge-cert {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: -25px auto 40px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .download-hero {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .download-box {
+            background: #f8fafc;
+            border: 2px dashed #005555;
+            border-radius: 8px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .btn-download-primary {
+            display: block;
+            width: 100%;
+            background: #005555;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 85, 85, 0.3);
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .btn-download-primary:hover {
+            background: #004444;
+            transform: translateY(-2px);
+        }
+
+        .btn-download-secondary {
+            display: block;
+            width: 100%;
+            background: #ffffff;
+            color: #005555;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid #005555;
+            margin-bottom: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-download-secondary:hover {
+            background: #e6f4f4;
+        }
+
+        .meta-text {
+            font-size: 11.5px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #005555;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 6px;
+        }
+
+        .feature-item i {
+            font-size: 20px;
+            color: #005555;
+            margin-bottom: 6px;
+        }
+
+        .feature-item h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .feature-item p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .pricing-table th {
+            background: #005555;
+            color: #ffffff;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .pricing-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .pricing-table tr:hover { background: #f8fafc; }
+        .highlight-row { background: #f0fdf4 !important; font-weight: 600; }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #005555;
+            padding: 14px;
+            border-radius: 4px;
+        }
+
+        .step-num {
+            font-size: 12px;
+            font-weight: 800;
+            color: #005555;
+            text-transform: uppercase;
+        }
+
+        .contact-bar {
+            background: #003333;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover { background: #1eb956; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner -->
+    <div class="header-top">
+        <h1>JHARKHAND STENO & TYPING SOFTWARE</h1>
+        <p>Bilingual Hindi (KrutiDev010, DevLys010, Mangal InScript / Remington GAIL & CBI) + English Stenography & Typing</p>
+        <div class="badge-cert">
+            <i class="fa-solid fa-certificate"></i> ISO 9001:2015 Certified | Certificate No. QMS/32F/0324 | Chaibasa, West Singhbhum, Jharkhand - 833201
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Main Download Card -->
+        <div class="card">
+            <div class="download-hero">
+                <div>
+                    <h2 style="font-size:24px; color:#005555; margin-bottom:8px;">Official Buyer Client Software (v4.5.0)</h2>
+                    <p style="color:#475569; font-size:14px; margin-bottom:14px;">
+                        Install the official Jharkhand Steno client software on your desktop PC or laptop. Features live examination simulator, automatic audio dictation playback, real-time word counting, side-by-side evaluation, and cloud sync.
+                    </p>
+                    
+                    <div style="background:#eaf1f8; border:1px solid #b8cbe0; padding:10px 14px; border-radius:4px; margin-bottom:14px;">
+                        <strong style="color:#005555; font-size:13px;"><i class="fa-solid fa-bolt"></i> Speed Range Specification: 50 to 140 WPM</strong>
+                        <p style="font-size:12px; color:#334155; margin-top:2px;">
+                            Audio dictations and live tests cover all levels: 50, 60, 70, 80, 90, 100, 110, 120, 130, and 140 WPM for SSC Grade C & D, High Court, and Legislative Assembly Reporter examinations.
+                        </p>
+                    </div>
+
+                    <div style="font-size:12.5px; color:#64748b;">
+                        <span><i class="fa-solid fa-check text-teal"></i> Windows 11, 10, 8, 7 Compatible</span> &nbsp;•&nbsp; 
+                        <span><i class="fa-solid fa-check text-teal"></i> 32-bit & 64-bit Ready</span> &nbsp;•&nbsp; 
+                        <span><i class="fa-solid fa-check text-teal"></i> Offline Practice Enabled</span>
+                    </div>
+                </div>
+
+                <!-- Download Buttons Box -->
+                <div class="download-box">
+                    <span style="font-size:11px; font-weight:800; color:#005555; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:8px;">Official Production Release</span>
+                    
+                    <a href="https://github.com/vickyarick/JharkhandStenoTypingSoftware/releases/download/v4.5.0/JharkhandStenoSetup.exe" download="JharkhandStenoSetup.exe" class="btn-download-primary">
+                        <i class="fa-solid fa-download"></i> Direct Download Setup (.exe)
+                    </a>
+                    
+                    <a href="https://github.com/vickyarick/JharkhandStenoTypingSoftware/releases/download/v4.5.0/JharkhandStenoSetup.exe" download="JharkhandStenoSetup.exe" class="btn-download-secondary">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Direct High-Speed Mirror (.exe)
+                    </a>
+
+                    <a href="https://github.com/vickyarick/JharkhandStenoTypingSoftware/releases/download/v4.5.0/JharkhandStenoSetup.msi" download="JharkhandStenoSetup.msi" class="btn-download-secondary">
+                        <i class="fa-solid fa-box-archive"></i> Download MSI Package (.msi)
+                    </a>
+
+                    <a href="software.html" class="btn-download-primary" style="background:#0f766e; margin-top:8px;">
+                        <i class="fa-solid fa-desktop"></i> Open Full Online Typing Software
+                    </a>
+
+                    <a href="android/index.html" class="btn-download-primary" style="background:#15803d; margin-top:8px;">
+                        <i class="fa-brands fa-android"></i> Launch Android OTG Typing App
+                    </a>
+
+                    <div class="meta-text">
+                        File Size: ~51.2 MB | Authenticode Digitally Signed & Verified Safe | SHA256 Verified Safe | Instant Direct Link
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Android OTG Typing App Card -->
+        <div class="card" style="border-left: 6px solid #15803d;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:12px;">
+                <div>
+                    <span class="badge-cert" style="background:#052e16; color:#4ade80; display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700;"><i class="fa-brands fa-android"></i> Android Smartphone & Tablet Edition</span>
+                    <h3 style="font-size:20px; color:#15803d; margin-top:6px;">Type on Android with External OTG Keyboard</h3>
+                    <p style="font-size:13px; color:#475569;">
+                        Connect any standard USB or Wireless keyboard to your Android phone via an OTG adapter and practice typing & stenography on the go!
+                    </p>
+                </div>
+                <a href="android/index.html" class="btn-download-primary" style="background:#15803d; width:auto; padding:12px 24px; margin-bottom:0;">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Open Android App
+                </a>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="fa-solid fa-plug" style="color:#15803d;"></i>
+                    <h4>OTG Keyboard Support</h4>
+                    <p>Works smoothly with any USB, Type-C, or Bluetooth external physical keyboard without soft keyboard interference.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-language" style="color:#15803d;"></i>
+                    <h4>Hindi Remington & Mangal</h4>
+                    <p>Built-in physical key translation for Hindi Remington GAIL, Kruti Dev 010, and Mangal InScript.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-arrows-rotate" style="color:#15803d;"></i>
+                    <h4>Live Admin Cloud Sync</h4>
+                    <p>Syncs exercises, audio dictations (50 to 140 WPM), and license keys directly with the same Admin Portal via Supabase.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-stopwatch-20" style="color:#15803d;"></i>
+                    <h4>3-Stage Exam State Machine</h4>
+                    <p>Stage 1 audio dictation &rarr; auto transition to transcription countdown &rarr; instant Net WPM & accuracy report.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4-Step Quick Start Guide -->
+        <div class="card">
+            <h3 class="section-title"><i class="fa-solid fa-circle-check"></i> How to Install and Activate Your Software</h3>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-num">Step 1</div>
+                    <h4 style="margin:4px 0; font-size:14px;">Download & Run</h4>
+                    <p style="font-size:12px; color:#64748b;">Click the green button above to download <code>JharkhandStenoSetup.exe</code> and complete installation.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">Step 2</div>
+                    <h4 style="margin:4px 0; font-size:14px;">Copy Machine ID</h4>
+                    <p style="font-size:12px; color:#64748b;">Launch the software on your PC. Your unique 16-character Hardware Machine ID will be displayed on screen.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">Step 3</div>
+                    <h4 style="margin:4px 0; font-size:14px;">Select Plan</h4>
+                    <p style="font-size:12px; color:#64748b;">Choose your preferred plan (Starter ₹99 to 1-Year ₹599) and send your Machine ID to our official WhatsApp.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">Step 4</div>
+                    <h4 style="margin:4px 0; font-size:14px;">Instant Activation</h4>
+                    <p style="font-size:12px; color:#64748b;">Enter the received activation key into the software to immediately unlock 1700+ typing exercises and dictations!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Plans & Pricing -->
+        <div class="card">
+            <h3 class="section-title"><i class="fa-solid fa-tags"></i> Official Subscription Plans & Features (Speed: 50 to 140 WPM)</h3>
+            <p style="font-size:13px; color:#64748b; margin-bottom:8px;">
+                All plans include Hindi (KrutiDev010, DevLys010, and Mangal) + English Typing & Stenography, Online Live Test Series, 1700+ exercises, and single system lock.
+            </p>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Plan Name</th>
+                        <th>Validity</th>
+                        <th>Offer Price</th>
+                        <th>Regular Rate</th>
+                        <th>Dictation Audio Coverage</th>
+                        <th>Hardware Lock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>7 Days Starter Plan</strong></td>
+                        <td>7 Days</td>
+                        <td><strong style="color:#0b6623; font-size:14px;">₹99</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹199</span></td>
+                        <td>360 Hindi & 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                    <tr>
+                        <td><strong>15 Days Plan</strong></td>
+                        <td>15 Days</td>
+                        <td><strong style="color:#0b6623; font-size:14px;">₹149</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹249</span></td>
+                        <td>360 Hindi & 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                    <tr>
+                        <td><strong>20 Days Plan</strong></td>
+                        <td>20 Days</td>
+                        <td><strong style="color:#0b6623; font-size:14px;">₹199</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹299</span></td>
+                        <td>360 Hindi & 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 Month Plan</strong></td>
+                        <td>30 Days</td>
+                        <td><strong style="color:#0b6623; font-size:14px;">₹249</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹349</span></td>
+                        <td>360 Hindi & 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                    <tr>
+                        <td><strong>50 Days Plan</strong></td>
+                        <td>50 Days</td>
+                        <td><strong style="color:#0b6623; font-size:14px;">₹299</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹399</span></td>
+                        <td>360 Hindi & 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3 Months Plan</strong></td>
+                        <td>90 Days</td>
+                        <td><strong style="color:#0b6623; font-size:14px;">₹349</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹449</span></td>
+                        <td>360 Hindi & 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6 Months Plan</strong></td>
+                        <td>180 Days</td>
+                        <td><strong style="color:#0b6623; font-size:14px;">₹449</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹549</span></td>
+                        <td>360 Hindi & 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong style="color:#005555;">1 Years Plan (Best Value / Recommended)</strong></td>
+                        <td>365 Days</td>
+                        <td><strong style="color:#0b6623; font-size:16px;">₹599</strong></td>
+                        <td><span style="text-decoration:line-through; color:#94a3b8;">₹799</span></td>
+                        <td><strong style="color:#005555;">360 Hindi Dictations (50 wpm to 140 wpm)</strong> + 150 English (60–110 WPM)</td>
+                        <td>For 1 System</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Helpline Contact Bar -->
+        <div class="contact-bar">
+            <div>
+                <h4 style="font-size:16px; margin-bottom:4px;"><i class="fa-solid fa-headset"></i> Need Help with Download or Key Activation?</h4>
+                <p style="font-size:13px; opacity:0.9;">
+                    Faculty: <strong>Vivek Khandait</strong> (7008795392) &bull; Director: <strong>Raja Boipai</strong> (9988239388)
+                </p>
+            </div>
+            <a href="https://wa.me/917008795392?text=Hello%20Jharkhand%20Steno%20Team,%20I%20have%20downloaded%20the%20software.%20Please%20help%20me%20activate." target="_blank" class="btn-whatsapp">
+                <i class="fa-brands fa-whatsapp" style="font-size:20px;"></i> Chat on WhatsApp
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

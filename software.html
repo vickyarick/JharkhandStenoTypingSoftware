@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jharkhand Steno & Typing Software — Full Online Web Edition (V: 4.5.0.833202)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #005555;
+      --topbar: #003838;
+      --accent: #ffd740;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --mute: #475569;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --bad: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--primary);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Desktop-Style Menu Bar */
+    .top-bar {
+      background: var(--topbar);
+      color: #fff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      z-index: 20;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(255,255,255,0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,0,0,0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .sync-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 1.5px solid #fff;
+    }
+    .sync-dot.online { background: #22c55e; }
+    .sync-dot.syncing { background: #38bdf8; }
+
+    /* Main Workspace Layout (Matches MainForm.cs) */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 14px;
+      padding: 14px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .main-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 5-Step Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr 0.75fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 14px 12px 12px;
+      position: relative;
+      background: #fff;
+    }
+    .step-title {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #fff;
+      padding: 0 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #0b6623;
+      line-height: 1;
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .radio-row label, .exam-list label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 8px;
+      background: #fff;
+      color: #0f172a;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .exercise-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 600px) {
+      .exercise-split { grid-template-columns: 1fr; }
+    }
+    .ex-list {
+      border: 1.5px solid #94a3b8;
+      border-radius: 5px;
+      height: 290px;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .ex-item {
+      padding: 7px 10px;
+      font-size: 12.5px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .ex-item:hover { background: #f0fdfa; }
+    .ex-item.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    .ex-preview {
+      border: 1.5px solid #94a3b8;
+      border-radius: 5px;
+      height: 290px;
+      overflow-y: auto;
+      padding: 10px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      background: #f8fafc;
+      white-space: pre-wrap;
+    }
+
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 430px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .btn-start { background: #0b6623; color: #fff; font-size: 16px; }
+    .btn-start:hover { background: #084d1a; }
+    .btn-tutor { background: #074517; color: #fff; }
+    .btn-audio { background: #ffd740; color: #0a280f; }
+    .btn-library { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+
+    /* Right Profile Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .side-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .avatar-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #fff;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto;
+      border: 3px solid var(--accent);
+    }
+
+    /* Footer Bar */
+    .bottom-quote {
+      background: #f8fafc;
+      border-top: 2px solid #cbd5e1;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0b461e;
+      border-radius: 6px;
+    }
+
+    /* Full Screen Test & Steno Exam Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; gap: 12px; }
+
+    .arena-hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .hud-box { text-align: center; }
+    .hud-num { font-size: 22px; font-weight: 900; color: #38bdf8; }
+    .hud-num.time { color: #facc15; }
+    .hud-num.ok { color: #4ade80; }
+    .hud-num.bad { color: #f87171; }
+    .hud-txt { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
+
+    .arena-passage {
+      background: #fff;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 18px;
+      line-height: 1.9;
+      max-height: 220px;
+      overflow-y: auto;
+      user-select: none;
+    }
+    .w-ok { color: #15803d; background: #dcfce7; border-radius: 3px; padding: 0 2px; }
+    .w-bad { color: #b91c1c; background: #fee2e2; text-decoration: underline; border-radius: 3px; padding: 0 2px; }
+    .w-cur { background: #fef08a; color: #0f172a; font-weight: 800; border-bottom: 3px solid #0284c7; padding: 0 3px; border-radius: 3px; }
+
+    .arena-input {
+      width: 100%;
+      min-height: 200px;
+      padding: 14px;
+      font-size: 18px;
+      line-height: 1.75;
+      border: 2.5px solid var(--primary);
+      border-radius: 8px;
+      resize: vertical;
+    }
+    .arena-input:disabled { background: #e2e8f0; cursor: not-allowed; }
+
+    .audio-dictation-strip {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      padding: 14px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 2px solid var(--accent);
+    }
+
+    /* Scorecard Diff Styling */
+    .diff-ok { color: #15803d; }
+    .diff-omit { color: #dc2626; background: #fee2e2; padding: 1px 4px; border-radius: 3px; font-weight: 700; text-decoration: line-through; }
+    .diff-half { color: #b45309; background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+    .diff-sub { color: #7e22ce; background: #f3e8ff; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+    .diff-ins { color: #0369a1; background: #e0f2fe; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+
+    /* Virtual Keyboard Grid for Tutor */
+    .vk-row { display: flex; gap: 5px; justify-content: center; margin-bottom: 5px; flex-wrap: wrap; }
+    .vk-key {
+      min-width: 48px;
+      height: 50px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 #94a3b8;
+    }
+    .vk-key .hi { font-size: 15px; color: #0f766e; }
+    .vk-key.pinky { background: #fee2e2; }
+    .vk-key.ring { background: #fef3c7; }
+    .vk-key.middle { background: #dcfce7; }
+    .vk-key.index { background: #dbeafe; }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar Matching MainForm.cs -->
+  <header class="top-bar">
+    <div class="nav-links">
+      <a href="index.html" class="nav-btn"><i class="fa-solid fa-globe"></i> Website</a>
+      <button class="nav-btn active" id="navDashboard" onclick="switchView('dashboard')"><i class="fa-solid fa-house"></i> Dashboard</button>
+      <button class="nav-btn" id="navArena" onclick="switchView('arena')"><i class="fa-solid fa-keyboard"></i> Typing / Test</button>
+      <button class="nav-btn" onclick="openStenoDictationSetup()"><i class="fa-solid fa-headphones"></i> Audio Dictation (50-140 WPM)</button>
+      <button class="nav-btn" onclick="openLibraryModal()"><i class="fa-solid fa-book"></i> Steno Study Hub</button>
+      <button class="nav-btn" onclick="openConverterModal()"><i class="fa-solid fa-language"></i> Font Converter</button>
+      <button class="nav-btn" onclick="openTutorModal()"><i class="fa-solid fa-chalkboard-user"></i> Keyboard Tutor</button>
+      <a href="direct.html" class="nav-btn" style="color:#fcd34d;"><i class="fa-solid fa-user-shield"></i> Admin Cloud</a>
+    </div>
+
+    <div class="top-right">
+      <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px">
+        Theme:
+        <select id="selTheme" onchange="applyTheme(this.value)" style="padding:3px 6px;font-size:12px">
+          <option value="teal">Royal Teal (Default)</option>
+          <option value="emerald">Emerald Forest</option>
+          <option value="navy">Classic Navy Blue</option>
+          <option value="charcoal">Steel Charcoal</option>
+          <option value="amber">Sunburst Amber</option>
+          <option value="plum">Deep Velvet Plum</option>
+          <option value="crimson">Royal Crimson</option>
+          <option value="midnight">Midnight Indigo</option>
+        </select>
+      </label>
+
+      <div class="sync-pill">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncText">Supabase Cloud</span>
+        <button onclick="syncFromSupabase(false)" style="background:var(--primary);color:#fff;border:1px solid var(--accent);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700;cursor:pointer">🔄 Sync</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Center White Card -->
+    <main class="main-card">
+
+      <!-- VIEW 1: 5-STEP DESKTOP SETUP DASHBOARD -->
+      <section id="viewDashboard" class="view-panel active">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px solid #e2e8f0;padding-bottom:8px">
+          <div>
+            <h2 style="font-size:18px;color:var(--primary)">Jharkhand Steno &amp; Typing Software — Online Cloud Edition</h2>
+            <div style="font-size:12px;color:var(--mute)">V: 4.5.0.833202 · Direct Live Sync with Supabase Cloud &amp; Institute Admin Portal</div>
+          </div>
+          <a href="download.html" style="background:#0f766e;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700"><i class="fa-solid fa-download"></i> Download Windows Setup (.exe)</a>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Column 1: Step 1 & Step 3 -->
+          <div class="col-stack">
+            <div class="step-box">
+              <span class="step-title">Select Language &amp; Keyboard</span>
+              <div style="display:flex;gap:12px;align-items:center">
+                <div class="step-num">1</div>
+                <div class="radio-row">
+                  <label><input type="radio" name="langLayout" value="english" onchange="onLanguageOrTypeChange()" /> English</label>
+                  <label><input type="radio" name="langLayout" value="remington-gail" checked onchange="onLanguageOrTypeChange()" /> Hindi (Remington GAIL)</label>
+                  <label><input type="radio" name="langLayout" value="krutidev" onchange="onLanguageOrTypeChange()" /> Hindi (Kruti Dev 010)</label>
+                  <label><input type="radio" name="langLayout" value="inscript" onchange="onLanguageOrTypeChange()" /> Hindi (InScript)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-box" style="flex:1">
+              <span class="step-title">Select Exercise &amp; Study Material</span>
+              <div style="display:flex;gap:10px;align-items:flex-start">
+                <div class="step-num">3</div>
+                <div style="flex:1">
+                  <div class="radio-row" style="margin-bottom:6px">
+                    <label><input type="radio" name="exCategory" value="Learning" onchange="onLanguageOrTypeChange()" /> Learning</label>
+                    <label><input type="radio" name="exCategory" value="Paragraphs" checked onchange="onLanguageOrTypeChange()" /> Paragraphs</label>
+                    <label><input type="radio" name="exCategory" value="StenoStudy" onchange="onLanguageOrTypeChange()" /> <b>Steno Study &amp; Books</b></label>
+                  </div>
+                  <div class="radio-row" style="font-size:12px;color:#334155">
+                    <label><input type="radio" name="altMode" value="without" checked onchange="updatePreview()" /> Without ALT</label>
+                    <label><input type="radio" name="altMode" value="moderate" onchange="updatePreview()" /> Moderate ALT</label>
+                    <label><input type="radio" name="altMode" value="full" onchange="updatePreview()" /> Full ALT Keys</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise-split">
+                <div>
+                  <div class="ex-list" id="exList"></div>
+                  <button class="btn-action btn-secondary" style="margin-top:8px;font-size:12px;padding:7px" onclick="triggerCustomUpload()"><i class="fa-solid fa-folder-open"></i> Load Own Text (.txt)</button>
+                  <input type="file" id="fileCustomTxt" accept=".txt" style="display:none" onchange="handleCustomTxtUpload(this)" />
+                </div>
+                <div>
+                  <div class="ex-preview" id="exPreview">Select an exercise to preview...</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px">
+                    <span id="lblWordMeta" style="font-size:11.5px;font-weight:700;color:#334155">Words: 0 | Length: 5.05</span>
+                    <button class="btn-action btn-library" style="width:auto;font-size:12px;padding:7px 10px" onclick="openLibraryModal()">📚 Steno Library</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Step 2 & Step 4 -->
+          <div class="col-stack">
+            <div class="step-box">
+              <span class="step-title">Select Time &amp; Backspace</span>
+              <div style="display:flex;gap:12px;align-items:center">
+                <div class="step-num">2</div>
+                <div style="flex:1;display:flex;gap:8px">
+                  <select id="selTimeMins" style="flex:1;font-weight:700">
+                    <option value="1">1 min.</option>
+                    <option value="2">2 min.</option>
+                    <option value="5" selected>5 min.</option>
+                    <option value="10">10 min. (SSC/JSSC)</option>
+                    <option value="12">12 min. (Court)</option>
+                    <option value="15">15 min.</option>
+                    <option value="20">20 min.</option>
+                    <option value="25">25 min.</option>
+                  </select>
+                  <select id="selBackspaceMode" style="flex:1.2;font-weight:600">
+                    <option value="full">Full Backspace</option>
+                    <option value="word">Current Word Only</option>
+                    <option value="none">No Backspace (Strict)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-box" style="flex:1">
+              <span class="step-title">Select Exam Pattern</span>
+              <div style="display:flex;gap:10px;align-items:flex-start">
+                <div class="step-num">4</div>
+                <div class="exam-list" id="examPatternList">
+                  <label><input type="radio" name="examPat" value="jssc" checked /> ★ JSSC Clerk &amp; Stenographer</label>
+                  <label><input type="radio" name="examPat" value="jh_hc" /> ★ Jharkhand High Court &amp; Civil Court</label>
+                  <label><input type="radio" name="examPat" value="ssc_steno" /> ★ SSC Stenographer (Grade C &amp; D)</label>
+                  <label><input type="radio" name="examPat" value="ssc_chsl" /> SSC CHSL / CGL Typing Test</label>
+                  <label><input type="radio" name="examPat" value="rrb" /> Railway (RRB) NTPC / Steno</label>
+                  <label><input type="radio" name="examPat" value="civil_court" /> Bihar / Jharkhand Civil Court</label>
+                  <label><input type="radio" name="examPat" value="cisf" /> CISF / CRPF / BSF HCM</label>
+                  <label><input type="radio" name="examPat" value="rj_hc" /> Rajasthan High Court LDC</label>
+                  <label><input type="radio" name="examPat" value="kvs" /> KVS LDC / JSA</label>
+                  <label><input type="radio" name="examPat" value="custom" /> Custom Free Practice Mode</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Step 5 Action Buttons -->
+          <div class="col-stack">
+            <div class="step-box">
+              <span class="step-title">Click Action Button</span>
+              <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
+                <div class="step-num">5</div>
+                <div style="font-size:12px;color:var(--mute);line-height:1.4">Choose standard Typing Test or 3-Stage Audio Steno Simulator below.</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <button class="btn-action btn-start" onclick="launchTest('typing')"><i class="fa-solid fa-play"></i> Start Typing Test</button>
+                <button class="btn-action btn-audio" onclick="launchTest('steno')"><i class="fa-solid fa-headphones"></i> 🎙️ Steno Audio Dictation</button>
+                <button class="btn-action btn-tutor" onclick="openTutorModal()"><i class="fa-solid fa-keyboard"></i> How to Type This?</button>
+              </div>
+            </div>
+
+            <div class="step-box" style="background:#f0fdfa;border-color:#5eead4">
+              <span class="step-title" style="background:#f0fdfa">Steno Dictation Settings</span>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">
+                <label style="font-weight:700">Audio Speed (WPM):
+                  <select id="selDashAudioWpm" style="width:100%;margin-top:4px">
+                    <option value="50">50 WPM (Beginner)</option>
+                    <option value="60">60 WPM</option>
+                    <option value="70">70 WPM</option>
+                    <option value="80" selected>80 WPM (SSC Grade D)</option>
+                    <option value="90">90 WPM</option>
+                    <option value="100">100 WPM (SSC Grade C)</option>
+                    <option value="110">110 WPM</option>
+                    <option value="120">120 WPM (Reporter)</option>
+                    <option value="130">130 WPM</option>
+                    <option value="140">140 WPM (Master Speed)</option>
+                  </select>
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer">
+                  <input type="checkbox" id="chkHideTextDefault" checked /> Hide passage during Steno Audio Dictation
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FULL EXAM & STENO ARENA -->
+      <section id="viewArena" class="view-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <h3 id="arenaTitle" style="color:var(--primary);font-size:17px">Live Test Arena</h3>
+            <span id="arenaSub" style="font-size:12px;color:var(--mute)">JSSC Clerk &amp; Stenographer · Full Backspace</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="nav-btn" style="background:#e2e8f0;color:#0f172a" onclick="backToDashboard()"><i class="fa-solid fa-arrow-left"></i> Back to Setup</button>
+            <button class="nav-btn" style="background:#16a34a;color:#fff" onclick="finishArenaTest()"><i class="fa-solid fa-check"></i> Submit &amp; View Scorecard</button>
+          </div>
+        </div>
+
+        <!-- Audio Dictation Strip (Visible in Steno Audio Mode or on Demand) -->
+        <div class="audio-dictation-strip" id="arenaAudioStrip">
+          <div>
+            <div style="font-weight:800;font-size:14px" id="arenaStageLabel">🎙️ STAGE 1: AUDIO DICTATION IN PROGRESS</div>
+            <div style="font-size:12px;color:#cbd5e1" id="arenaAudioSub">Listen carefully and write shorthand outlines in your notebook.</div>
+            <audio id="arenaMp3Player" controls style="display:none;margin-top:6px;height:32px;width:300px"></audio>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <select id="selArenaSpeed" style="font-weight:700">
+              <option value="50">50 WPM</option><option value="60">60 WPM</option>
+              <option value="70">70 WPM</option><option value="80" selected>80 WPM</option>
+              <option value="90">90 WPM</option><option value="100">100 WPM</option>
+              <option value="110">110 WPM</option><option value="120">120 WPM</option>
+              <option value="130">130 WPM</option><option value="140">140 WPM</option>
+            </select>
+            <button class="btn-action btn-audio" style="width:auto;padding:7px 14px;font-size:12.5px" onclick="playArenaAudio()"><i class="fa-solid fa-play"></i> Play Audio</button>
+            <button class="btn-action btn-secondary" style="width:auto;padding:7px 14px;font-size:12.5px" onclick="stopArenaAudio()"><i class="fa-solid fa-stop"></i> Stop</button>
+            <button class="btn-action btn-start" style="width:auto;padding:7px 14px;font-size:12.5px" id="btnUnlockTranscribe" onclick="unlockStage2Transcription()"><i class="fa-solid fa-pen"></i> Start Stage 2 Transcribing</button>
+          </div>
+        </div>
+
+        <!-- Live Telemetry HUD -->
+        <div class="arena-hud">
+          <div class="hud-box"><div class="hud-num time" id="hudTime">05:00</div><div class="hud-txt">Time Left</div></div>
+          <div class="hud-box"><div class="hud-num ok" id="hudNet">0</div><div class="hud-txt">Net WPM</div></div>
+          <div class="hud-box"><div class="hud-num" id="hudGross">0</div><div class="hud-txt">Gross WPM</div></div>
+          <div class="hud-box"><div class="hud-num ok" id="hudAcc">100%</div><div class="hud-txt">Accuracy</div></div>
+          <div class="hud-box"><div class="hud-num bad" id="hudErr">0</div><div class="hud-txt">Mistakes</div></div>
+          <div class="hud-box"><div class="hud-num" id="hudKeys">0</div><div class="hud-txt">Keystrokes</div></div>
+        </div>
+
+        <!-- Passage Reference Box -->
+        <div id="arenaPassageWrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:12px;font-weight:700;color:var(--mute)">Reference Master Passage:</span>
+            <label style="font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="chkArenaTogglePass" onchange="toggleArenaPassage()" /> Hide Reference Text</label>
+          </div>
+          <div class="arena-passage" id="arenaPassageDisplay"></div>
+        </div>
+
+        <!-- Typing / Transcription Textarea -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:12px;font-weight:700;color:var(--primary)" id="lblActiveKeyboardMode">Keyboard Mode: Hindi Remington GAIL (Mangal Auto-Map)</span>
+            <span style="font-size:11.5px;color:var(--mute)">Press Space after each word to update progress</span>
+          </div>
+          <textarea id="arenaInput" class="arena-input" spellcheck="false" autocomplete="off" placeholder="Start typing here..."></textarea>
+        </div>
+      </section>
+
+      <!-- VIEW 3: OFFICIAL SCORECARD & DIFF -->
+      <section id="viewScorecard" class="view-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--primary);padding-bottom:10px">
+          <div>
+            <h2 style="color:var(--primary)">Official Examination Scorecard (LCS Aligned)</h2>
+            <div id="scMeta" style="font-size:12.5px;color:var(--mute)"></div>
+          </div>
+          <div id="scVerdict" style="padding:8px 16px;border-radius:6px;font-weight:900;font-size:15px">QUALIFIED</div>
+        </div>
+
+        <div class="arena-hud">
+          <div class="hud-box"><div class="hud-num ok" id="scNet">0 WPM</div><div class="hud-txt">Net Speed</div></div>
+          <div class="hud-box"><div class="hud-num" id="scGross">0 WPM</div><div class="hud-txt">Gross Speed</div></div>
+          <div class="hud-box"><div class="hud-num ok" id="scAcc">100%</div><div class="hud-txt">Accuracy</div></div>
+          <div class="hud-box"><div class="hud-num bad" id="scFull">0</div><div class="hud-txt">Full Mistakes</div></div>
+          <div class="hud-box"><div class="hud-num time" id="scHalf">0</div><div class="hud-txt">Half Mistakes</div></div>
+          <div class="hud-box"><div class="hud-num" id="scMarks">0 / 50</div><div class="hud-txt">Exam Marks</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="border:1.5px solid #cbd5e1;border-radius:6px;padding:12px;background:#f8fafc">
+            <h4 style="margin-bottom:6px;color:var(--primary)">📖 Original Master Text</h4>
+            <div id="scOrigText" style="max-height:180px;overflow-y:auto;font-size:13.5px;line-height:1.65;white-space:pre-wrap"></div>
+          </div>
+          <div style="border:1.5px solid #cbd5e1;border-radius:6px;padding:12px;background:#f8fafc">
+            <h4 style="margin-bottom:6px;color:var(--primary)">⌨️ Candidate Typed Text</h4>
+            <div id="scTypedText" style="max-height:180px;overflow-y:auto;font-size:13.5px;line-height:1.65;white-space:pre-wrap"></div>
+          </div>
+        </div>
+
+        <div style="border:1.5px solid #cbd5e1;border-radius:6px;padding:12px;background:#fff">
+          <h4 style="margin-bottom:6px;color:var(--primary)">🔍 Word-by-Word Error Analysis (SSC / Court Standard)</h4>
+          <div style="font-size:12px;margin-bottom:8px;color:var(--mute)">
+            <span class="diff-ok">Green = Correct</span> ·
+            <span class="diff-omit">Red Strikethrough = Omitted</span> ·
+            <span class="diff-half">Amber = Half Mistake (Spelling/Punct)</span> ·
+            <span class="diff-ins">Blue = Extra Inserted Word</span>
+          </div>
+          <div id="scDiffOutput" style="max-height:220px;overflow-y:auto;font-size:14.5px;line-height:1.85"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-action btn-start" style="width:auto" onclick="backToDashboard()"><i class="fa-solid fa-rotate-left"></i> Take Another Test</button>
+          <button class="btn-action btn-library" style="width:auto" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Scorecard</button>
+          <button class="btn-action btn-secondary" style="width:auto" onclick="downloadScorecardTxt()"><i class="fa-solid fa-download"></i> Download Report (.txt)</button>
+        </div>
+      </section>
+
+      <div class="bottom-quote">
+        🏛️ कम समय में शॉर्टहैंड सीखें और सरकारी नौकरी पाएं | Director: Raja Boipai | Faculty: Vivek Khandait (WhatsApp: 7008795392) | Chaibasa, Jharkhand
+      </div>
+    </main>
+
+    <!-- Right Profile & Institute Sidebar -->
+    <aside class="sidebar">
+      <div class="side-box">
+        <div style="font-weight:800;font-size:13px;color:var(--bad);margin-bottom:6px">Student Profile</div>
+        <div class="avatar-circle" id="lblAvatar">JS</div>
+        <div style="font-weight:800;font-size:15px" id="lblStudentName">Aspirant Student</div>
+        <div style="font-size:12px;color:var(--mute);margin-bottom:8px" id="lblStudentRoll">Roll: 28780 (Morning Batch)</div>
+        <button class="btn-action btn-library" style="font-size:12px;padding:7px" onclick="editProfileModal()"><i class="fa-solid fa-user-pen"></i> Edit Student Name</button>
+      </div>
+
+      <div class="side-box">
+        <div style="font-size:26px;margin-bottom:4px">🏛️</div>
+        <div style="font-weight:800;font-size:13.5px;color:var(--primary)">Jharkhand Steno Skill Training Centre</div>
+        <div style="font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.5">
+          ISO 9001:2015 Certified<br/>
+          Chaibasa, West Singhbhum<br/>
+          Director: Raja Boipai<br/>
+          Faculty: Vivek Khandait
+        </div>
+        <a href="https://wa.me/917008795392" target="_blank" class="btn-action btn-start" style="margin-top:10px;font-size:12px;padding:8px;text-decoration:none"><i class="fa-brands fa-whatsapp"></i> Helpline: 7008795392</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL 1: STENO STUDY MATERIALS HUB (Matches StenoStudyMaterialsForm.cs) -->
+  <div class="modal-bg" id="modalLibrary">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px">
+        <h3 style="color:var(--primary)"><i class="fa-solid fa-book-open"></i> Steno Study Materials &amp; Authors Library</h3>
+        <button onclick="closeModal('modalLibrary')" style="border:none;background:none;font-size:20px;cursor:pointer">&times;</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <label style="font-size:12.5px;font-weight:700">Author / Book Filter:
+          <select id="selLibBook" onchange="renderLibraryList()"></select>
+        </label>
+        <label style="font-size:12.5px;font-weight:700">Language:
+          <select id="selLibLang" onchange="renderLibraryList()">
+            <option value="">All Languages</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </label>
+      </div>
+      <div id="libList" style="max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: KRUTIDEV 010 <-> MANGAL FONT CONVERTER -->
+  <div class="modal-bg" id="modalConverter">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px">
+        <h3 style="color:var(--primary)"><i class="fa-solid fa-language"></i> Hindi Font Converter (Kruti Dev 010 ↔ Mangal Unicode)</h3>
+        <button onclick="closeModal('modalConverter')" style="border:none;background:none;font-size:20px;cursor:pointer">&times;</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label style="font-size:12.5px;font-weight:700">Kruti Dev 010 Text:</label>
+          <textarea id="txtConvKd" rows="8" style="width:100%;margin-top:4px" placeholder="Paste Kruti Dev text here (e.g. Hkkjr)..."></textarea>
+          <button class="btn-action btn-library" style="margin-top:8px" onclick="convertKdToMangal()">Convert KrutiDev ➔ Mangal ➔</button>
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:700">Mangal / Unicode Devanagari Text:</label>
+          <textarea id="txtConvMangal" rows="8" style="width:100%;margin-top:4px" placeholder="Paste Mangal Hindi Unicode text here (e.g. भारत)..."></textarea>
+          <button class="btn-action btn-start" style="margin-top:8px" onclick="convertMangalToKd()">⬅ Convert Mangal ➔ KrutiDev</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: VIRTUAL KEYBOARD TUTOR -->
+  <div class="modal-bg" id="modalTutor">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px">
+        <h3 style="color:var(--primary)"><i class="fa-solid fa-chalkboard-user"></i> Interactive Finger &amp; Hindi Remington GAIL Keyboard Chart</h3>
+        <button onclick="closeModal('modalTutor')" style="border:none;background:none;font-size:20px;cursor:pointer">&times;</button>
+      </div>
+      <div style="font-size:12.5px;margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap">
+        <span style="background:#fee2e2;padding:3px 8px;border-radius:4px">Pinky Finger</span>
+        <span style="background:#fef3c7;padding:3px 8px;border-radius:4px">Ring Finger</span>
+        <span style="background:#dcfce7;padding:3px 8px;border-radius:4px">Middle Finger</span>
+        <span style="background:#dbeafe;padding:3px 8px;border-radius:4px">Index Finger</span>
+      </div>
+      <div id="tutorKeyboardGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://ymfivgvniblxpplnamky.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZml2Z3ZuaWJseHBwbG5hbWt5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MTIxMzMsImV4cCI6MjExMTE4ODEzM30.xZbIiSEGgL_7gsGsMcMWmT4ufoDV0Hm5PZ6FWWoDre0";
+
+    const DEFAULT_PASSAGES = [
+      // LEARNING DRILLS
+      { id: "DEF_HIN_LEARN_01", title: "हिंदी होम रो अभ्यास (क स ह र ा)", lang: "Hindi", exType: "Learning", category: "Beginner Drills", wpm: 25, content: "क क क स स स ह ह ह ककसस हहह ककसस हहह कस सक सह कह हक कस सक सह कह हक कक सस हह कक सस हह कसक सहक हकक कसक सहक हकक" },
+      { id: "DEF_HIN_LEARN_02", title: "हिंदी अपर रो अभ्यास (म त ज ल न प व च)", lang: "Hindi", exType: "Learning", category: "Beginner Drills", wpm: 25, content: "म त ज ल न प व च ममतत जजल्ल न्नप्प व्वच्च मज लप तन वच मन पत जल वच मतजल नपवच मतजल नपवच" },
+      { id: "DEF_HIN_LEARN_03", title: "हिंदी ऑल्ट कोड एवं संयुक्त अक्षर अभ्यास", lang: "Hindi", exType: "Learning", category: "Alt Key Codes", wpm: 25, content: "विद्या द्वार उद्देश्य सिद्ध बुद्धि चिह्नांकित दृष्टि श्रृंगार ॐ ट्राम राष्ट्र क्रमांक द्वितीय चिह्न प्रह्लाद ब्रह्मा मिट्टी गड्ढा" },
+      { id: "DEF_ENG_LEARN_01", title: "English Home Row Finger Drill Practice", lang: "English", exType: "Learning", category: "Beginner Drills", wpm: 30, content: "asdf jkl; asdf jkl; aadd ssff jjkk ll;; aaddssff jjkkll;; ask dad fall lad lass salad flask alfa salsa dash flask add all dads ask for fall salads ask all lads to add salads" },
+      { id: "DEF_ENG_LEARN_02", title: "English Upper Row Master Practice", lang: "English", exType: "Learning", category: "Beginner Drills", wpm: 30, content: "quiet wire tyre pure wipe pour rite tore rope peep quit quote write power route tweet quite pepper proper report trip tree wire write tower port" },
+
+      // PARAGRAPHS
+      { id: "DEF_HIN_PARA_01", title: "भारतीय संविधान और लोकतंत्र की शक्ति", lang: "Hindi", exType: "Paragraphs", category: "Polity & Governance", wpm: 30, content: "भारतीय संविधान विश्व का सबसे बड़ा लिखित संविधान है। यह हमारे देश में लोकतंत्र, समानता और न्याय की सुदृढ़ नींव रखता है। संविधान में प्रत्येक नागरिक के लिए मौलिक अधिकार और कर्तव्य निर्धारित किए गए हैं। देश के विकास और प्रगति के लिए सभी नागरिकों को एकजुट होकर राष्ट्र निर्माण में योगदान देना चाहिए।" },
+      { id: "DEF_HIN_PARA_02", title: "डिजिटल भारत और आधुनिक ई-शासन तकनीक", lang: "Hindi", exType: "Paragraphs", category: "Science & Technology", wpm: 30, content: "डिजिटल तकनीक ने मानव जीवन के प्रत्येक क्षेत्र में क्रांतिकारी परिवर्तन ला दिया है। ऑनलाइन सेवाओं, डिजिटल भुगतान और सूचना संचार माध्यमों ने आम जनता के जीवन को अत्यंत सुगम और पारदर्शी बना दिया है। देश भर में इंटरनेट की सुलभता से ग्रामीण और शहरी क्षेत्रों में ज्ञान का प्रसार तेजी से हो रहा है।" },
+      { id: "DEF_HIN_PARA_03", title: "पर्यावरण संरक्षण एवं जैव विविधता संतुलन", lang: "Hindi", exType: "Paragraphs", category: "Environment & Ecology", wpm: 30, content: "प्रकृति और पर्यावरण का संरक्षण हम सभी का प्राथमिक दायित्व है। वनों की कटाई और प्रदूषण से हमारे पर्यावरण पर प्रतिकूल प्रभाव पड़ रहा है। हमें वृक्षारोपण को बढ़ावा देना चाहिए तथा जल और ऊर्जा का संरक्षण करना चाहिए ताकि आने वाली पीढ़ियों को स्वच्छ और स्वस्थ वातावरण प्राप्त हो सके।" },
+      { id: "DEF_ENG_PARA_01", title: "Fundamental Duties of Citizens & Rule of Law", lang: "English", exType: "Paragraphs", category: "Polity & Governance", wpm: 35, content: "The Constitution of India establishes the framework for democratic governance and the rule of law across the nation. Fundamental duties were incorporated into the Constitution by the forty second amendment to remind citizens of their national responsibilities alongside their constitutional rights. These duties promote patriotism, uphold national harmony, protect public property, and preserve our composite culture." },
+      { id: "DEF_ENG_PARA_02", title: "Renewable Energy and Sustainable Development", lang: "English", exType: "Paragraphs", category: "Science & Technology", wpm: 35, content: "Renewable energy plays an essential role in combating global climate change and ensuring sustainable development for future generations. Solar and wind energy resources are clean, abundant, and accessible across different geographical regions. Modern technological innovations have lowered manufacturing costs and increased efficiency." },
+
+      // STENOGRAPHY STUDY MATERIALS & BOOKS
+      { id: "DEF_STENO_ENG_KC_01", title: "Sir Kailash Chandra - Vol 01 (Transcription 01)", lang: "English", exType: "StenoStudy", category: "Sir Kailash Chandra", wpm: 80, content: "Madam President, I rise to support the Bill that has been placed before this August House by the honourable Minister. This legislation marks a significant milestone in our collective endeavor to reform our administrative institutions and enhance public welfare. Over the preceding decades, various parliamentary committees have carefully examined the practical challenges encountered during the execution of social development programs." },
+      { id: "DEF_STENO_ENG_KC_02", title: "Sir Kailash Chandra - Vol 02 (Transcription 25)", lang: "English", exType: "StenoStudy", category: "Sir Kailash Chandra", wpm: 100, content: "Mr. Deputy Chairman, while taking part in the discussion on the general budget, I would like to invite the attention of the Government to several vital problems confronting the rural economy. Agriculture continues to remain the backbone of our national economic edifice, providing livelihoods to millions of hard-working cultivators and landless laborers." },
+      { id: "DEF_STENO_ENG_GDBIST_01", title: "G.D. Bist Legal Dictation - Supreme Court Judgment", lang: "English", exType: "StenoStudy", category: "Gopal Dutt Bist (G.D. Bist)", wpm: 120, content: "In the High Court of Judicature, the learned counsel appearing on behalf of the appellant vehemently argued that the trial court committed a grave error in appreciating the direct testimony of the eyewitnesses. Having heard both parties at considerable length and after perusing the original records, we are of the firm opinion that no injustice has been caused to either party." },
+      { id: "DEF_STENO_HIN_RD1_01", title: "रामधारी गुप्ता – खंड 1 (अभ्यास संख्या 01 - 80 WPM)", lang: "Hindi", exType: "StenoStudy", category: "Ramdhari Gupta – Khand 1", wpm: 80, content: "सभापति महोदय, मैं इस महत्वपूर्ण विधेयक का समर्थन करने के लिए खड़ा हुआ हूँ। हमारे देश के ग्रामीण क्षेत्रों में बुनियादी सुविधाओं का विस्तार करना सरकार का सर्वोच्च दायित्व है। जब तक गाँवों में पक्की सड़कें, शुद्ध पेयजल और निर्बाध विद्युत आपूर्ति सुनिश्चित नहीं की जाएगी, तब तक हमारे किसानों और श्रमिकों का संपूर्ण विकास संभव नहीं हो सकता।" },
+      { id: "DEF_STENO_HIN_RD2_01", title: "रामधारी गुप्ता – खंड 2 (अभ्यास संख्या 05 - 100 WPM)", lang: "Hindi", exType: "StenoStudy", category: "Ramdhari Gupta – Khand 2", wpm: 100, content: "महोदय, किसी भी लोकतांत्रिक व्यवस्था में नागरिकों के मूल अधिकारों की रक्षा और न्यायपालिका की स्वतंत्रता सर्वोच्च प्राथमिकता होती है। न्यायालयों में लंबित मुकदमों की संख्या को कम करने के लिए आधुनिक कंप्यूटर तकनीक और त्वरित सुनवाई प्रक्रियाओं का सहारा लिया जाना अनिवार्य है।" },
+      { id: "DEF_STENO_HIN_OPSHUKLA_01", title: "ओ. पी. शुक्ला मासिक पत्रिका – डिक्टेशन अभ्यास 08", lang: "Hindi", exType: "StenoStudy", category: "O.P. Shukla Magazine", wpm: 80, content: "माननीय सभापति जी, पर्यावरण असंतुलन आज संपूर्ण मानव जाति के समक्ष सबसे बड़ा संकट बन चुका है। अनियंत्रित औद्योगिकीकरण और वृक्षों के अंधाधुंध कटान के कारण वैश्विक तापमान में निरंतर वृद्धि हो रही है।" },
+      { id: "DEF_STENO_HIN_GDBIST_01", title: "जी. डी. बिष्ट हिंदी आशुलिपि – कानूनी डिक्टेशन (120 WPM)", lang: "Hindi", exType: "StenoStudy", category: "G.D. Bist", wpm: 120, content: "विद्वान सत्र न्यायाधीश के समक्ष अभियोजन पक्ष ने तर्क प्रस्तुत किया कि अभियुक्त के विरुद्ध अभिलेख पर पर्याप्त साक्ष्य उपलब्ध हैं। प्रत्यक्षदर्शी साक्षियों के बयानों में कोई अंतर्विरोध नहीं पाया गया है।" },
+      { id: "DEF_STENO_EXAM_JSSC_01", title: "JSSC Stenographer & Clerk Grade Speed Drill", lang: "Hindi", exType: "StenoStudy", category: "Government Exam Preparation", wpm: 80, content: "झारखंड कर्मचारी चयन आयोग द्वारा आयोजित आशुलिपिक एवं लिपिकीय परीक्षा में गति एवं शुद्धता का अत्यंत महत्वपूर्ण स्थान है। अभ्यर्थियों को निर्धारित समय सीमा के भीतर डिक्टेशन सुनकर शुद्ध वर्तनी के साथ कंप्यूटर पर टंकण करना होता है।" }
+    ];
+
+    let allPassages = [...DEFAULT_PASSAGES];
+    let customAuthors = [];
+    let filteredPassages = [];
+    let selectedPassage = DEFAULT_PASSAGES[0];
+    let currentTestMode = "typing"; // "typing" | "steno"
+    let arenaTimer = null;
+    let totalSec = 300;
+    let remSec = 300;
+    let testStartMs = 0;
+    let testActive = false;
+    let ttsCancelFlag = false;
+    let lastReport = null;
+
+    // Hindi Keyboard Maps
+    const REM_NORM = { 'q':'ु','w':'ू','e':'म','r':'त','t':'ज','y':'ल','u':'न','i':'प','o':'व','p':'च','[':'ख',']':',','a':'ं','s':'े','d':'क','f':'ि','g':'ह','h':'ी','j':'र','k':'ा','l':'स',';':'य',"'":'श','z':'्र','x':'ग','c':'ब','v':'अ','b':'इ','n':'द','m':'उ',',':'ए','.':'।','/':'ध्','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९','0':'०','-':'-','=':'ृ' };
+    const REM_SHIFT = { 'Q':'फ','W':'ॉ','E':'म्','R':'त्','T':'ज्','Y':'ल्','U':'न्','I':'प्','O':'व्','P':'च्','{':'ख्','}':'।','A':'ँ','S':'ै','D':'क्','F':'थ्','G':'भ्','H':'भ','J':'श्','K':'ज्ञ','L':'स्',':':'य्','"':'ष्','Z':'र्','X':'ग्','C':'ब्','V':'ट','B':'ठ','N':'छ','M':'ड','<':'ढ','>':'झ','?':'घ्','!':'!','@':'/','#':'रू','$':'ः','%':'%','^':'‘','&':'-','*':'’','_':'ऋ','+':'+' };
+    const INS_NORM = { 'q':'ौ','w':'ै','e':'ा','r':'ी','t':'ू','y':'ब','u':'ह','i':'ग','o':'द','p':'ज','[':'ड',']':'़','a':'ो','s':'े','d':'्','f':'ि','g':'ु','h':'प','j':'र','k':'क','l':'त',';':'च',"'":'ट','z':'ॆ','x':'ं','c':'म','v':'न','b':'व','n':'ल','m':'स',',':',','.':'.','/':'य' };
+    const INS_SHIFT = { 'Q':'औ','W':'ऐ','E':'आ','R':'ई','T':'ऊ','Y':'भ','U':'ङ','I':'घ','O':'ध','P':'झ','{':'ढ','}':'ञ','A':'ओ','S':'ए','D':'अ','F':'इ','G':'उ','H':'फ','J':'ऱ','K':'ख','L':'थ',':':'छ','"':'ठ','Z':'ऒ','X':'ँ','C':'ण','V':'ऩ','B':'ऴ','N':'ळ','M':'श','<':'ष','>':'।','?':'य़' };
+
+    const THEMES = {
+      teal: { p:'#005555', t:'#003838', a:'#ffd740' },
+      emerald: { p:'#0b6623', t:'#074517', a:'#ffd740' },
+      navy: { p:'#0a2e5c', t:'#061b38', a:'#fbbf24' },
+      charcoal: { p:'#2b2d42', t:'#1c1e2c', a:'#ef233c' },
+      amber: { p:'#8a5a00', t:'#5f3e00', a:'#ffecb3' },
+      plum: { p:'#4a154b', t:'#320e33', a:'#ecc9ee' },
+      crimson: { p:'#8c1d18', t:'#640f0c', a:'#ffdfba' },
+      midnight: { p:'#1e1b4b', t:'#0f172a', a:'#38bdf8' }
+    };
+
+    function applyTheme(k) {
+      const th = THEMES[k] || THEMES.teal;
+      document.documentElement.style.setProperty('--primary', th.p);
+      document.documentElement.style.setProperty('--topbar', th.t);
+      document.documentElement.style.setProperty('--accent', th.a);
+    }
+
+    function decodeB64Utf8(b64) {
+      const bin = atob(b64.trim());
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(arr);
+    }
+
+    async function syncFromSupabase(silent = false) {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      dot.className = "sync-dot syncing";
+      txt.textContent = "Syncing...";
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/jharkhand_steno_sync?channel_id=in.(exercises_sync,authors_sync)&select=channel_id,payload`, {
+          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          let deleted = new Set();
+          let cloudItems = [];
+
+          for (const row of rows) {
+            if (!row.payload) continue;
+            const raw = decodeB64Utf8(row.payload);
+            if (row.channel_id === "authors_sync") {
+              try { customAuthors = JSON.parse(raw); } catch(e) {}
+            } else if (row.channel_id === "exercises_sync") {
+              for (const l of raw.split(/\r?\n/)) {
+                const tr = l.trim();
+                if (!tr || tr.startsWith("===") || tr.startsWith("UPDATED_AT")) continue;
+                if (tr.toUpperCase().startsWith("DEL|")) {
+                  deleted.add(tr.slice(4).trim().toLowerCase());
+                } else if (tr.includes("|")) {
+                  const p = tr.split("|");
+                  if (p.length >= 8) {
+                    const cat = p[3].trim();
+                    const audio = p.length > 8 ? p[8].trim() : "";
+                    let exType = "Paragraphs";
+                    if (/learn|drill/i.test(cat)) exType = "Learning";
+                    else if (/kailash|ramdhari|bisht|bist|shukla|mewad|steno|anand|progressive/i.test(cat) || audio) exType = "StenoStudy";
+                    let resolvedAudio = "";
+                    if (audio) {
+                      const trA = String(audio).trim();
+                      if (/^https?:\/\//i.test(trA) || trA.startsWith("uploads/")) {
+                        resolvedAudio = trA;
+                      } else {
+                        const bn = trA.split(/[\\/]/).pop();
+                        if (bn) resolvedAudio = "uploads/" + bn.replace(/[^a-zA-Z0-9_\-\.]/g, "_");
+                      }
+                    }
+                    cloudItems.push({
+                      id: p[0].trim(), title: `☁️ ${p[1].trim()}`, lang: /hin/i.test(p[2]) ? "Hindi" : "English",
+                      exType, category: cat, wpm: parseInt(p[5]) || 80, content: p[7].trim(), audioUrl: resolvedAudio
+                    });
+                  }
+                }
+              }
+            }
+          }
+          const activeCloud = cloudItems.filter(x => !deleted.has(x.id.toLowerCase()));
+          const activeDef = DEFAULT_PASSAGES.filter(x => !deleted.has(x.id.toLowerCase()));
+          allPassages = [...activeCloud, ...activeDef];
+          onLanguageOrTypeChange();
+          dot.className = "sync-dot online";
+          txt.textContent = `Cloud Online (${allPassages.length})`;
+          if (!silent) alert(`Successfully synced ${allPassages.length} exercises & books from Supabase Cloud!`);
+          return;
+        }
+      } catch (e) { console.warn(e); }
+      dot.className = "sync-dot";
+      txt.textContent = "Offline Mode";
+    }
+
+    function sendPresenceHeartbeat(activity) {
+      const mId = localStorage.getItem("js_web_presence_id") || ("WEB_" + Math.random().toString(36).slice(2, 10).toUpperCase());
+      localStorage.setItem("js_web_presence_id", mId);
+      const stu = localStorage.getItem("js_web_stu_name") || "Web Student";
+      const payloadStr = `${mId}|${stu}|${activity}|Web Edition`;
+      const b64 = btoa(unescape(encodeURIComponent(payloadStr)));
+      fetch(`${SUPABASE_URL}/rest/v1/jharkhand_steno_sync`, {
+        method: "POST",
+        keepalive: true,
+        headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+        body: JSON.stringify([{ channel_id: `presence_${mId}`, payload: b64, updated_at: new Date().toISOString() }])
+      }).catch(() => {});
+    }
+
+    function getSelectedLayout() {
+      const el = document.querySelector('input[name="langLayout"]:checked');
+      return el ? el.value : "remington-gail";
+    }
+    function getSelectedExCategory() {
+      const el = document.querySelector('input[name="exCategory"]:checked');
+      return el ? el.value : "Paragraphs";
+    }
+    function getSelectedAltMode() {
+      const el = document.querySelector('input[name="altMode"]:checked');
+      return el ? el.value : "without";
+    }
+
+    function onLanguageOrTypeChange() {
+      const layout = getSelectedLayout();
+      const lang = layout === "english" ? "English" : "Hindi";
+      const exCat = getSelectedExCategory();
+
+      filteredPassages = allPassages.filter(p => p.lang === lang && p.exType === exCat);
+      const listEl = document.getElementById("exList");
+      if (filteredPassages.length === 0) {
+        listEl.innerHTML = `<div style="padding:14px;color:#64748b;font-size:12.5px">No exercises in this filter. Select another category or load your own .txt file.</div>`;
+        selectedPassage = allPassages[0];
+      } else {
+        selectedPassage = filteredPassages[0];
+        listEl.innerHTML = filteredPassages.map((p, idx) =>
+          `<div class="ex-item ${idx===0?'active':''}" onclick="selectPassageIdx(${idx})">${String(idx+1).padStart(2,'0')}. ${p.title}</div>`
+        ).join("");
+      }
+      updatePreview();
+    }
+
+    function selectPassageIdx(idx) {
+      selectedPassage = filteredPassages[idx];
+      document.querySelectorAll(".ex-item").forEach((el, i) => el.classList.toggle("active", i === idx));
+      updatePreview();
+    }
+
+    function updatePreview() {
+      if (!selectedPassage) return;
+      let txt = selectedPassage.content || "";
+      const alt = getSelectedAltMode();
+      let wordLen = "5.05";
+      if (alt === "moderate") {
+        wordLen = "5.35";
+        if (selectedPassage.lang === "Hindi") txt += " (विशेष वर्ण: विद्या, द्वार, उद्देश्य, सिद्ध, बुद्धि, चिह्नांकित)।";
+      } else if (alt === "full") {
+        wordLen = "5.85";
+        if (selectedPassage.lang === "Hindi") txt += " (जटिल वर्ण: द्वन्द्व, प्रह्लाद, ब्रह्मा, उच्छ्वास, श्रृंगार, दृष्टि, चिह्नित)।";
+      }
+      document.getElementById("exPreview").textContent = txt;
+      const wc = txt.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById("lblWordMeta").textContent = `Words: ${wc} | Avg Word Length: ${wordLen}`;
+    }
+
+    function triggerCustomUpload() { document.getElementById("fileCustomTxt").click(); }
+    function handleCustomTxtUpload(inp) {
+      if (!inp.files || !inp.files[0]) return;
+      const f = inp.files[0];
+      const reader = new FileReader();
+      reader.onload = e => {
+        selectedPassage = { id: "CUSTOM_LOCAL", title: f.name, lang: getSelectedLayout() === "english" ? "English" : "Hindi", exType: "Paragraphs", category: "Custom File", wpm: 40, content: e.target.result };
+        updatePreview();
+      };
+      reader.readAsText(f);
+    }
+
+    function switchView(v) {
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(v === "arena" ? "viewArena" : (v === "scorecard" ? "viewScorecard" : "viewDashboard")).classList.add("active");
+      document.getElementById("navDashboard").classList.toggle("active", v === "dashboard");
+      document.getElementById("navArena").classList.toggle("active", v === "arena");
+    }
+
+    function backToDashboard() {
+      clearInterval(arenaTimer);
+      stopArenaAudio();
+      testActive = false;
+      switchView("dashboard");
+    }
+
+    function openStenoDictationSetup() {
+      document.querySelector('input[name="exCategory"][value="StenoStudy"]').checked = true;
+      onLanguageOrTypeChange();
+      launchTest("steno");
+    }
+
+    function launchTest(mode) {
+      if (!selectedPassage) return;
+      currentTestMode = mode;
+      const mins = parseInt(document.getElementById("selTimeMins").value) || 5;
+      totalSec = mins * 60;
+      remSec = totalSec;
+
+      const layout = getSelectedLayout();
+      const patEl = document.querySelector('input[name="examPat"]:checked');
+      const patName = patEl ? patEl.parentElement.textContent.trim() : "Standard Practice";
+      const bsMode = document.getElementById("selBackspaceMode").value;
+
+      document.getElementById("arenaTitle").textContent = selectedPassage.title;
+      document.getElementById("arenaSub").textContent = `${patName} | Backspace: ${bsMode.toUpperCase()} | Mode: ${mode === 'steno' ? '3-Stage Steno Audio' : 'Direct Typing'}`;
+
+      const kbdTxt = layout === "remington-gail" ? "Hindi Remington GAIL (Mangal Auto-Map Active)" : (layout === "inscript" ? "Hindi InScript Auto-Map" : (layout === "krutidev" ? "Hindi Kruti Dev 010 Font" : "English Standard QWERTY"));
+      document.getElementById("lblActiveKeyboardMode").textContent = "Keyboard Mode: " + kbdTxt;
+
+      const inp = document.getElementById("arenaInput");
+      inp.style.fontFamily = layout === "krutidev" ? "'Kruti Dev 010', monospace" : "'Mangal', 'Segoe UI', sans-serif";
+      inp.value = "";
+
+      const words = (document.getElementById("exPreview").textContent || selectedPassage.content).trim().split(/\s+/);
+      document.getElementById("arenaPassageDisplay").innerHTML = words.map((w, i) => `<span id="aw_${i}">${w}</span>`).join(" ");
+
+      const audioStrip = document.getElementById("arenaAudioStrip");
+      const mp3El = document.getElementById("arenaMp3Player");
+      document.getElementById("selArenaSpeed").value = document.getElementById("selDashAudioWpm").value;
+
+      if (selectedPassage.audioUrl) {
+        mp3El.src = selectedPassage.audioUrl;
+        mp3El.style.display = "block";
+      } else {
+        mp3El.removeAttribute("src");
+        mp3El.style.display = "none";
+      }
+
+      if (mode === "steno") {
+        audioStrip.style.display = "flex";
+        document.getElementById("btnUnlockTranscribe").style.display = "inline-flex";
+        document.getElementById("arenaStageLabel").textContent = "🎙️ STAGE 1: AUDIO DICTATION ACTIVE";
+        document.getElementById("arenaAudioSub").textContent = "Take shorthand notes now! Typing unlocks automatically when dictation completes.";
+        document.getElementById("chkArenaTogglePass").checked = document.getElementById("chkHideTextDefault").checked;
+        toggleArenaPassage();
+        inp.disabled = true;
+        inp.placeholder = "Typing locked during Stage 1 Dictation (Click 'Start Stage 2 Transcribing' or wait for audio to finish)...";
+        testActive = true;
+        playArenaAudio(() => unlockStage2Transcription());
+      } else {
+        audioStrip.style.display = "flex";
+        document.getElementById("btnUnlockTranscribe").style.display = "none";
+        document.getElementById("arenaStageLabel").textContent = "⌨️ TYPING PRACTICE MODE (Optional Audio Available)";
+        document.getElementById("chkArenaTogglePass").checked = false;
+        toggleArenaPassage();
+        inp.disabled = false;
+        inp.placeholder = "Start typing here...";
+        testActive = true;
+        startArenaTimer();
+        setTimeout(() => inp.focus(), 100);
+      }
+
+      document.getElementById("hudTime").textContent = `${String(mins).padStart(2,'0')}:00`;
+      document.getElementById("hudNet").textContent = "0";
+      document.getElementById("hudGross").textContent = "0";
+      document.getElementById("hudAcc").textContent = "100%";
+      document.getElementById("hudErr").textContent = "0";
+      document.getElementById("hudKeys").textContent = "0";
+
+      switchView("arena");
+      sendPresenceHeartbeat(mode === "steno" ? "🎙️ Steno Audio Practice" : "⌨️ Online Typing Test");
+    }
+
+    function unlockStage2Transcription() {
+      stopArenaAudio();
+      document.getElementById("arenaStageLabel").textContent = "⌨️ STAGE 2: TRANSCRIPTION COUNTDOWN RUNNING";
+      document.getElementById("arenaAudioSub").textContent = "Type your shorthand transcription below before timer ends.";
+      document.getElementById("btnUnlockTranscribe").style.display = "none";
+      const inp = document.getElementById("arenaInput");
+      inp.disabled = false;
+      inp.placeholder = "Type your transcribed passage now...";
+      inp.focus();
+      startArenaTimer();
+    }
+
+    function toggleArenaPassage() {
+      const hide = document.getElementById("chkArenaTogglePass").checked;
+      document.getElementById("arenaPassageDisplay").style.display = hide ? "none" : "block";
+    }
+
+    function startArenaTimer() {
+      clearInterval(arenaTimer);
+      testStartMs = Date.now();
+      arenaTimer = setInterval(() => {
+        remSec--;
+        const m = Math.floor(remSec / 60);
+        const s = remSec % 60;
+        document.getElementById("hudTime").textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        updateArenaTelemetry();
+        if (remSec <= 0) finishArenaTest();
+      }, 1000);
+    }
+
+    function playArenaAudio(onDone) {
+      stopArenaAudio();
+      const speedWpm = parseInt(document.getElementById("selArenaSpeed").value) || 80;
+      const text = document.getElementById("exPreview").textContent || selectedPassage.content;
+      const mp3El = document.getElementById("arenaMp3Player");
+
+      if (selectedPassage.audioUrl && mp3El.src) {
+        mp3El.playbackRate = Math.min(1.8, Math.max(0.6, speedWpm / (selectedPassage.wpm || 80)));
+        mp3El.onended = () => { if (onDone) onDone(); };
+        mp3El.play().catch(() => runChunkedTts(text, selectedPassage.lang, speedWpm, onDone));
+        return;
+      }
+      runChunkedTts(text, selectedPassage.lang, speedWpm, onDone);
+    }
+
+    function runChunkedTts(text, lang, wpm, onDone) {
+      if (!("speechSynthesis" in window)) return;
+      ttsCancelFlag = false;
+      window.speechSynthesis.cancel();
+      const chunks = (text || "").match(/[^।.?!,;]+[।.?!,;]*/g) || [text];
+      const list = chunks.map(c => c.trim()).filter(Boolean);
+      const rate = Math.min(1.6, Math.max(0.55, 0.55 + ((wpm - 50) / 90) * 0.95));
+      let i = 0;
+      function next() {
+        if (ttsCancelFlag || i >= list.length) {
+          if (!ttsCancelFlag && onDone) onDone();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(list[i++]);
+        u.lang = lang === "Hindi" ? "hi-IN" : "en-IN";
+        u.rate = rate;
+        u.onend = () => { if (!ttsCancelFlag) setTimeout(next, 180); };
+        u.onerror = () => { if (!ttsCancelFlag) setTimeout(next, 180); };
+        window.speechSynthesis.speak(u);
+      }
+      next();
+    }
+
+    function stopArenaAudio() {
+      ttsCancelFlag = true;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const mp3 = document.getElementById("arenaMp3Player");
+      if (mp3) { try { mp3.pause(); mp3.currentTime = 0; } catch(e) {} }
+    }
+
+    function updateArenaTelemetry() {
+      const val = document.getElementById("arenaInput").value;
+      const tw = val.trim() ? val.trim().split(/\s+/) : [];
+      const master = (document.getElementById("exPreview").textContent || selectedPassage.content).trim().split(/\s+/);
+      const mins = Math.max((Date.now() - testStartMs) / 60000, 0.05);
+
+      let errs = 0;
+      tw.forEach((w, idx) => {
+        const sp = document.getElementById(`aw_${idx}`);
+        if (!master[idx]) { errs++; return; }
+        const ok = w.toLowerCase() === master[idx].toLowerCase();
+        if (!ok) errs++;
+        if (sp) sp.className = ok ? "w-ok" : "w-bad";
+      });
+      const curSp = document.getElementById(`aw_${tw.length}`);
+      if (curSp) {
+        document.querySelectorAll(".w-cur").forEach(x => x.classList.remove("w-cur"));
+        curSp.classList.add("w-cur");
+      }
+
+      const strokeW = val.length / 5.0;
+      const gross = Math.round(Math.max(tw.length, strokeW) / mins);
+      const net = Math.max(0, Math.round((Math.max(tw.length, strokeW) - errs) / mins));
+      const acc = tw.length ? Math.max(0, Math.round(((tw.length - errs) / tw.length) * 100)) : 100;
+
+      document.getElementById("hudGross").textContent = gross;
+      document.getElementById("hudNet").textContent = net;
+      document.getElementById("hudAcc").textContent = acc + "%";
+      document.getElementById("hudErr").textContent = errs;
+      document.getElementById("hudKeys").textContent = val.length;
+    }
+
+    // LCS / Needleman-Wunsch Alignment Engine
+    function lev(a, b) {
+      if (a.length < b.length) return lev(b, a);
+      let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 0; i < a.length; i++) {
+        let c = [i + 1];
+        for (let j = 0; j < b.length; j++) c.push(Math.min(p[j+1]+1, c[j]+1, p[j]+(a[i]===b[j]?0:1)));
+        p = c;
+      }
+      return p[b.length];
+    }
+    function tokMatch(r, t) {
+      if (r.toLowerCase() === t.toLowerCase()) return true;
+      const cr = r.replace(/[^\w\u0900-\u097F]/g, '').toLowerCase();
+      const ct = t.replace(/[^\w\u0900-\u097F]/g, '').toLowerCase();
+      if (cr && cr === ct) return true;
+      const d = lev(cr, ct);
+      return cr.length <= 3 ? d <= 1 : (d <= 2 || d / Math.max(cr.length, ct.length, 1) <= 0.35);
+    }
+
+    function finishArenaTest() {
+      clearInterval(arenaTimer);
+      stopArenaAudio();
+      testActive = false;
+
+      const origStr = document.getElementById("exPreview").textContent || selectedPassage.content;
+      const typedStr = document.getElementById("arenaInput").value;
+      const rw = origStr.trim().split(/\s+/).filter(Boolean);
+      const tw = typedStr.trim().split(/\s+/).filter(Boolean);
+
+      const n = Math.min(rw.length, 1200), m = Math.min(tw.length, 1200);
+      const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+      for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) dp[i][j] = tokMatch(rw[i-1], tw[j-1]) ? dp[i-1][j-1]+2 : Math.max(dp[i-1][j], dp[i][j-1]);
+
+      const toks = [];
+      let i = n, j = m;
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && tokMatch(rw[i-1], tw[j-1])) {
+          let mt = rw[i-1] === tw[j-1] ? "ok" : "half";
+          toks.push({ rw: rw[i-1], tw: tw[j-1], mt }); i--; j--;
+        } else if (j > 0 && (i === 0 || dp[i][j-1] >= dp[i-1][j])) {
+          toks.push({ rw: "", tw: tw[j-1], mt: "ins" }); j--;
+        } else {
+          toks.push({ rw: rw[i-1], tw: "", mt: "omit" }); i--;
+        }
+      }
+      toks.reverse();
+
+      let full = 0, half = 0, diffHtml = "";
+      for (const t of toks) {
+        if (t.mt === "ok") diffHtml += `<span class="diff-ok">${t.rw}</span> `;
+        else if (t.mt === "half") { half++; diffHtml += `<span class="diff-half">${t.tw} [${t.rw}]</span> `; }
+        else if (t.mt === "omit") { full++; diffHtml += `<span class="diff-omit">${t.rw}</span> `; }
+        else { full++; diffHtml += `<span class="diff-ins">${t.tw}</span> `; }
+      }
+
+      const elapsedMin = Math.max(0.1, (totalSec - remSec) / 60);
+      const totErr = full + half * 0.5;
+      const errPct = rw.length ? ((totErr / rw.length) * 100) : 0;
+      const gross = Math.round(Math.max(tw.length, typedStr.length / 5.0) / elapsedMin);
+      const net = Math.max(0, Math.round((Math.max(tw.length, typedStr.length / 5.0) - totErr) / elapsedMin));
+      const acc = rw.length ? Math.max(0, Math.round(100 - errPct)) : 0;
+      const target = selectedPassage.lang === "Hindi" ? 25 : 30;
+      const qualified = tw.length > 0 && errPct <= 7.0 && net >= target;
+      const marks = Math.min(50, Math.max(0, Math.round((net / Math.max(target, 1)) * 50)));
+
+      document.getElementById("scNet").textContent = net + " WPM";
+      document.getElementById("scGross").textContent = gross + " WPM";
+      document.getElementById("scAcc").textContent = acc + "%";
+      document.getElementById("scFull").textContent = full;
+      document.getElementById("scHalf").textContent = half;
+      document.getElementById("scMarks").textContent = `${marks} / 50`;
+
+      const vEl = document.getElementById("scVerdict");
+      vEl.textContent = qualified ? "✓ QUALIFIED (PASSED)" : "✗ NOT QUALIFIED";
+      vEl.style.background = qualified ? "#dcfce7" : "#fee2e2";
+      vEl.style.color = qualified ? "#166534" : "#991b1b";
+
+      document.getElementById("scMeta").textContent = `Student: ${document.getElementById("lblStudentName").textContent} | Passage: ${selectedPassage.title} | Mistake Rate: ${errPct.toFixed(2)}%`;
+      document.getElementById("scOrigText").textContent = origStr;
+      document.getElementById("scTypedText").textContent = typedStr || "(Empty)";
+      document.getElementById("scDiffOutput").innerHTML = diffHtml;
+
+      lastReport = { net, gross, acc, full, half, errPct: errPct.toFixed(2), qualified, title: selectedPassage.title };
+      switchView("scorecard");
+    }
+
+    function downloadScorecardTxt() {
+      if (!lastReport) return;
+      const txt = `JHARKHAND STENO TYPING SOFTWARE - SCORECARD\nPassage: ${lastReport.title}\nNet Speed: ${lastReport.net} WPM\nGross Speed: ${lastReport.gross} WPM\nAccuracy: ${lastReport.acc}%\nFull Mistakes: ${lastReport.full}\nHalf Mistakes: ${lastReport.half}\nMistake Rate: ${lastReport.errPct}%\nResult: ${lastReport.qualified ? 'QUALIFIED' : 'NOT QUALIFIED'}`;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
+      a.download = "JharkhandSteno_Scorecard.txt";
+      a.click();
+    }
+
+    // Modal & Tool Helpers
+    function openLibraryModal() {
+      const sel = document.getElementById("selLibBook");
+      const cats = [...new Set([...allPassages.map(p => p.category), ...customAuthors])];
+      sel.innerHTML = `<option value="">All Books & Authors (${cats.length})</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      renderLibraryList();
+      document.getElementById("modalLibrary").style.display = "flex";
+    }
+    function renderLibraryList() {
+      const book = document.getElementById("selLibBook").value;
+      const lang = document.getElementById("selLibLang").value;
+      const list = allPassages.filter(p => (!book || p.category === book) && (!lang || p.lang === lang));
+      document.getElementById("libList").innerHTML = list.map(p => `
+        <div style="border:1.5px solid #cbd5e1;border-radius:6px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <div style="font-weight:700;font-size:13.5px">${p.title}</div>
+            <div style="font-size:11.5px;color:#475569">${p.category} · ${p.lang} · Target ${p.wpm} WPM ${p.audioUrl?'· 🎙️ MP3 Audio Attached':''}</div>
+          </div>
+          <button class="btn-action btn-start" style="width:auto;padding:6px 12px;font-size:12px" onclick="selectLibraryPassage('${p.id}')">Practice ➔</button>
+        </div>
+      `).join("") || "No matching exercises found.";
+    }
+    function selectLibraryPassage(id) {
+      const found = allPassages.find(p => p.id === id);
+      if (found) {
+        selectedPassage = found;
+        closeModal("modalLibrary");
+        launchTest(found.exType === "StenoStudy" ? "steno" : "typing");
+      }
+    }
+
+    function openConverterModal() { document.getElementById("modalConverter").style.display = "flex"; }
+    function convertKdToMangal() {
+      let s = document.getElementById("txtConvKd").value;
+      const map = [['kS','ौ'],['ks','ो'],['vkS','औ'],['vks','ओ'],['vk','आ'],['bZ','ई'],['mQ','ऊ'],['v','अ'],['b','इ'],['m','उ'],['s','े'],['S','ै'],['k','ा'],['q','ु'],['w','ू'],['a','ं'],['A','ँ'],['D','क्'],['d','क'],['\\[k','ख'],['X','ग्'],['x','ग'],['T','त्'],['r','त'],['n','द'],['U','न्'],['u','न'],['I','प्'],['i','प'],['Q','फ'],['C','ब्'],['c','ब'],['E','म्'],['e','म'],['j','र'],['Y','ल्'],['y','ल'],['O','व्'],['o','व'],['L','स्'],['l','स'],['g','ह'],['K','ज्ञ'],['h','ी']];
+      s = s.replace(/f([क-ह])/g, "$1ि");
+      for (const [k, v] of map) s = s.replace(new RegExp(k, "g"), v);
+      document.getElementById("txtConvMangal").value = s;
+    }
+    function convertMangalToKd() {
+      let s = document.getElementById("txtConvMangal").value;
+      const map = [['औ','vkS'],['ओ','vks'],['आ','vk'],['अ','v'],['ई','bZ'],['इ','b'],['ऊ','mQ'],['उ','m'],['ौ','kS'],['ो','ks'],['ा','k'],['ी','h'],['ु','q'],['ू','w'],['े','s'],['ै','S'],['ं','a'],['क्','D'],['क','d'],['ग','x'],['त','r'],['द','n'],['न','u'],['प','i'],['ब','c'],['म','e'],['र','j'],['ल','y'],['व','o'],['स','l'],['ह','g'],['।','.']];
+      for (const [k, v] of map) s = s.replace(new RegExp(k, "g"), v);
+      document.getElementById("txtConvKd").value = s;
+    }
+
+    function openTutorModal() {
+      const rows = [
+        [['q','pinky'],['w','ring'],['e','middle'],['r','index'],['t','index'],['y','index'],['u','index'],['i','middle'],['o','ring'],['p','pinky'],['[','pinky'],[']','pinky']],
+        [['a','pinky'],['s','ring'],['d','middle'],['f','index'],['g','index'],['h','index'],['j','index'],['k','middle'],['l','ring'],[';','pinky'],["'",'pinky']],
+        [['z','pinky'],['x','ring'],['c','middle'],['v','index'],['b','index'],['n','index'],['m','index'],[',','middle'],['.','ring'],['/','pinky']]
+      ];
+      document.getElementById("tutorKeyboardGrid").innerHTML = rows.map(r =>
+        `<div class="vk-row">${r.map(([k, cls]) => `<div class="vk-key ${cls}"><span>${k.toUpperCase()}</span><span class="hi">${REM_NORM[k] || ''}</span></div>`).join("")}</div>`
+      ).join("");
+      document.getElementById("modalTutor").style.display = "flex";
+    }
+
+    function editProfileModal() {
+      const nm = prompt("Enter Student Name:", document.getElementById("lblStudentName").textContent);
+      if (nm) {
+        localStorage.setItem("js_web_stu_name", nm);
+        document.getElementById("lblStudentName").textContent = nm;
+        document.getElementById("lblAvatar").textContent = nm.slice(0,2).toUpperCase();
+        sendPresenceHeartbeat("Updated Profile");
+      }
+    }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    // Attach Keyboard Mapper + Backspace Rules to Arena Textarea
+    document.getElementById("arenaInput").addEventListener("input", () => { if (testActive) updateArenaTelemetry(); });
+    document.getElementById("arenaInput").addEventListener("keydown", (e) => {
+      const bsMode = document.getElementById("selBackspaceMode").value;
+      const inp = e.target;
+      if (e.key === "Backspace") {
+        if (bsMode === "none") { e.preventDefault(); return; }
+        if (bsMode === "word") {
+          const pos = inp.selectionStart;
+          if (pos > 0 && (inp.value[pos-1] === " " || inp.value[pos-1] === "\n")) { e.preventDefault(); return; }
+        }
+      }
+
+      const layout = getSelectedLayout();
+      if ((layout === "remington-gail" || layout === "inscript") && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1) {
+        const mapN = layout === "remington-gail" ? REM_NORM : INS_NORM;
+        const mapS = layout === "remington-gail" ? REM_SHIFT : INS_SHIFT;
+        const ch = e.shiftKey ? (mapS[e.key] !== undefined ? mapS[e.key] : e.key) : (mapN[e.key] !== undefined ? mapN[e.key] : e.key);
+        e.preventDefault();
+        const st = inp.selectionStart, en = inp.selectionEnd;
+        inp.value = inp.value.slice(0, st) + ch + inp.value.slice(en);
+        inp.selectionStart = inp.selectionEnd = st + ch.length;
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+
+    window.onload = () => {
+      const savedNm = localStorage.getItem("js_web_stu_name");
+      if (savedNm) {
+        document.getElementById("lblStudentName").textContent = savedNm;
+        document.getElementById("lblAvatar").textContent = savedNm.slice(0,2).toUpperCase();
+      }
+      onLanguageOrTypeChange();
+      syncFromSupabase(true);
+      sendPresenceHeartbeat("🏠 Dashboard Active");
+    };
+  </script>
+</body>
+</html>
