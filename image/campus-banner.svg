@@ -1,0 +1,83 @@
+<svg xmlns="image\jharkhand-steno-institute.svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a1945"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="bldgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="goldRoof" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="800" height="450" fill="url(#skyGrad)"/>
+  
+  <!-- Subtle Stars / Tech Grid -->
+  <g fill="#93c5fd" opacity="0.4">
+    <circle cx="80" cy="50" r="2"/><circle cx="200" cy="40" r="1.5"/><circle cx="340" cy="70" r="2"/><circle cx="500" cy="30" r="1.5"/><circle cx="680" cy="60" r="2"/><circle cx="750" cy="110" r="1.5"/>
+  </g>
+
+  <!-- Hills of West Singhbhum / Chaibasa in Distance -->
+  <path d="M 0 320 Q 180 230 400 290 Q 620 240 800 310 L 800 450 L 0 450 Z" fill="#0f2566" opacity="0.6"/>
+  <path d="M 0 350 Q 250 280 500 340 Q 680 300 800 360 L 800 450 L 0 450 Z" fill="#09183d"/>
+
+  <!-- Institute Building: Boipai Niwas, Tungri -->
+  <g transform="translate(180, 110)">
+    <!-- Base Shadow -->
+    <rect x="-20" y="270" width="480" height="30" rx="8" fill="#050b1a" opacity="0.5"/>
+    
+    <!-- Main Classical Building Structure -->
+    <rect x="0" y="80" width="440" height="200" rx="8" fill="url(#bldgGrad)" stroke="#cbd5e1" stroke-width="3"/>
+    
+    <!-- Golden Pediment / Roof -->
+    <polygon points="220,10 0,80 440,80" fill="url(#goldRoof)"/>
+    <polygon points="220,25 35,75 405,75" fill="#09132b"/>
+    <text x="220" y="60" fill="#fde047" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" font-weight="900" text-anchor="middle" letter-spacing="2">
+      JHARKHAND STENO VOCATIONAL INSTITUTE
+    </text>
+
+    <!-- Classical Pillars -->
+    <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5">
+      <rect x="40" y="80" width="28" height="200" rx="4"/>
+      <rect x="120" y="80" width="28" height="200" rx="4"/>
+      <rect x="290" y="80" width="28" height="200" rx="4"/>
+      <rect x="370" y="80" width="28" height="200" rx="4"/>
+    </g>
+
+    <!-- Grand Entrance Door -->
+    <rect x="180" y="150" width="80" height="130" rx="40 40 0 0" fill="#09132b" stroke="#f59e0b" stroke-width="3"/>
+    <rect x="190" y="180" width="60" height="100" fill="#1e293b"/>
+    <line x1="220" y1="180" x2="220" y2="280" stroke="#f59e0b" stroke-width="2"/>
+
+    <!-- Windows with Soft Computer Lab Glow -->
+    <g fill="#38bdf8" stroke="#0284c7" stroke-width="2">
+      <rect x="75" y="110" width="38" height="45" rx="4"/>
+      <rect x="75" y="180" width="38" height="45" rx="4"/>
+      <rect x="325" y="110" width="38" height="45" rx="4"/>
+      <rect x="325" y="180" width="38" height="45" rx="4"/>
+    </g>
+    
+    <!-- Institution Banner -->
+    <rect x="90" y="90" width="260" height="30" rx="6" fill="#09132b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="220" y="110" fill="#fde047" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="1">
+      🏛️ BOIPAI NIWAS, TUNGRI, CHAIBASA
+    </text>
+  </g>
+
+  <!-- Forecourt & Greenery -->
+  <rect x="0" y="400" width="800" height="50" fill="#047857"/>
+  <rect x="0" y="395" width="800" height="8" fill="#10b981"/>
+
+  <!-- Left & Right Trees -->
+  <g fill="#065f46">
+    <ellipse cx="120" cy="360" rx="45" ry="60"/>
+    <ellipse cx="90" cy="370" rx="35" ry="45"/>
+    <ellipse cx="680" cy="360" rx="45" ry="60"/>
+    <ellipse cx="710" cy="370" rx="35" ry="45"/>
+  </g>
+</svg>
