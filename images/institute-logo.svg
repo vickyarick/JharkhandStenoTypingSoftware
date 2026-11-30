@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09132b"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Ring -->
+  <circle cx="200" cy="200" r="190" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="8" filter="url(#shadow)"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Curved Text Paths -->
+  <path id="textCircleTop" d="M 50,200 A 150,150 0 1,1 350,200" fill="none"/>
+  <path id="textCircleBottom" d="M 350,200 A 150,150 0 0,1 50,200" fill="none"/>
+
+  <text fill="#fde047" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="3.5">
+    <textPath href="#textCircleTop" startOffset="50%" text-anchor="middle">
+      JHARKHAND STENO INSTITUTE
+    </textPath>
+  </text>
+
+  <text fill="#cbd5e1" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">
+    <textPath href="#textCircleBottom" startOffset="50%" text-anchor="middle">
+      CHAIBASA · ISO 9001:2015
+    </textPath>
+  </text>
+
+  <!-- Center Shield / Crest -->
+  <circle cx="200" cy="200" r="115" fill="#060c1d" stroke="url(#goldGrad)" stroke-width="4"/>
+
+  <!-- Decorative Stars -->
+  <polygon points="200,95 204,107 217,107 206,115 210,127 200,119 190,127 194,115 183,107 196,107" fill="#f59e0b"/>
+  <circle cx="75" cy="200" r="6" fill="#f59e0b"/>
+  <circle cx="325" cy="200" r="6" fill="#f59e0b"/>
+
+  <!-- Computer Monitor & Keyboard -->
+  <g transform="translate(150, 140)">
+    <!-- Monitor Frame -->
+    <rect x="0" y="0" width="100" height="65" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+    <rect x="6" y="6" width="88" height="53" rx="3" fill="#0f172a"/>
+    <!-- Screen Code / Wave -->
+    <path d="M 12 20 L 35 20 M 12 30 L 60 30 M 12 40 L 45 40 M 12 50 L 75 50" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="72" cy="25" r="8" fill="#10b981"/>
+    <!-- Stand -->
+    <path d="M 42 65 L 58 65 L 64 78 L 36 78 Z" fill="#64748b"/>
+    <rect x="25" y="78" width="50" height="5" rx="2" fill="#94a3b8"/>
+  </g>
+
+  <!-- Shorthand Fountain Pen Nib Crossing Quill -->
+  <g transform="translate(200, 228)">
+    <!-- Open Book -->
+    <path d="M -55 20 Q 0 5 0 20 Q 0 5 55 20 L 50 48 Q 0 35 0 48 Q 0 35 -50 48 Z" fill="#fffdf2" stroke="#d97706" stroke-width="2"/>
+    <path d="M 0 20 L 0 48" stroke="#d97706" stroke-width="2"/>
+    <!-- Shorthand Outline strokes -->
+    <path d="M -40 28 Q -25 36 -10 27" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 10 27 Q 25 36 40 28" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ribbon at Bottom -->
+  <g transform="translate(200, 305)">
+    <path d="M -90 0 L 90 0 L 75 22 L -75 22 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+    <text x="0" y="16" fill="#0f172a" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="900" text-anchor="middle" letter-spacing="1.5">
+      GOVT RECOGNISED
+    </text>
+  </g>
+</svg>
